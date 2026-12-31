@@ -1,0 +1,130 @@
+<mat-toolbar class="flex-row flex-wrap justify-between items-center content-center px-2 content-toolbar">
+  <div class="flex-row">
+    <button mat-button (click)="create()">
+      <mat-icon>add</mat-icon> Ajouter
+    </button>
+  </div>
+</mat-toolbar>
+
+<nav mat-tab-nav-bar class="my-3 mat-tab-group custom blue">
+  <a *ngFor="let nav of navs"
+    mat-tab-link 
+    class="mat-tab-label"
+    [disableRipple]="true"
+    [routerLink]="nav.routerLink" 
+    routerLinkActive="mat-tab-label-active" 
+    #rla="routerLinkActive" [active]="rla.isActive">
+    {{ nav.label }}
+  </a>
+</nav>
+
+<form [formGroup]="searchForm">
+  <mat-card class="m-3 p-3 border">
+    <mat-card-content>
+      <div class="subheading-1 text-bold-500 color-orange">
+        Filtres
+      </div>
+
+      <div class="flex-row flex-wrap px-4">
+        <div class="sm:basis-3/4 px-2">
+          <mat-form-field class="w-100">
+            <mat-icon matPrefix class="mat-icon-sm secondary-text-color">search</mat-icon>
+            <input matInput placeholder="Nom" formControlName="name">
+          </mat-form-field>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</form>
+
+<div class="flex-column px-3 pb-2">
+  <ngx-datatable
+    #table
+    class="hidden gt-xs:block material"
+    [rows]="pageRows"
+    [count]="total"
+    [offset]="pageOffset"
+    [limit]="pageSize"
+    [externalPaging]="true"
+    [sorts]="[sort]"
+    [sortType]="'single'"
+    [columnMode]="'force'"
+    [headerHeight]="50"
+    [footerHeight]="50"
+    [rowHeight]="'auto'"
+    [loadingIndicator]="loadingIndicator"
+    [messages]="{
+      emptyMessage: 'Aucune information',
+      totalMessage: ' au total'
+    }"
+    (page)="onChangePage($event)"
+    (sort)="onSort($event)"
+  >
+    
+    <ngx-datatable-column name="Prénom" prop="firstName">
+      <ng-template let-row="row" ngx-datatable-cell-template>{{row.user.firstName}}</ng-template>
+    </ngx-datatable-column>
+    
+    <ngx-datatable-column name="Nom" prop="name">
+      <ng-template let-row="row" ngx-datatable-cell-template>{{row.user.name}}</ng-template>
+    </ngx-datatable-column>
+    
+    <ngx-datatable-column name="Accès" prop="access">
+      <ng-template let-row="row" ngx-datatable-cell-template>{{accessMap[row.access]}}</ng-template>
+    </ngx-datatable-column>
+  
+    <ngx-datatable-column name="Actif" prop="status">
+      <ng-template let-row="row" ngx-datatable-cell-template>
+        <mat-icon [ngClass]="row.statusName === 'Actif' ? 'color-green' : 'color-grey'">
+          {{row.statusName === 'Actif' ? 'toggle_on' : 'toggle_off'}}
+        </mat-icon>
+      </ng-template>
+    </ngx-datatable-column>
+  
+    <ngx-datatable-column name="Action" [sortable]="false">
+      <ng-template let-row="row" ngx-datatable-cell-template>
+        <a (click)="open(row)" class="color-orange">Ouvrir</a>
+      </ng-template>
+    </ngx-datatable-column>
+  </ngx-datatable>
+  
+  <div class="hidden xs:block">
+    <mat-accordion multi="true">
+      <mat-expansion-panel 
+        *ngFor="let row of pageRows"
+        class="table-expansion-panel">
+        <mat-expansion-panel-header class="px-3">
+          <mat-panel-title><span class="flex-text-ellipsis">{{row.user.firstName}} {{row.user.name}}</span></mat-panel-title>
+        </mat-expansion-panel-header>
+  
+        <div class="flex-row p-2">
+          <span class="basis-1/2 px-2 text-bold">Accès</span>
+          <span class="basis-1/2 px-2 text-right">{{accessMap[row.access]}}</span>
+        </div>
+  
+        <div class="flex-row p-2">
+          <span class="basis-1/2 px-2 text-bold">Actif</span>
+          <span class="basis-1/2 px-2 text-right">
+            <mat-icon [ngClass]="row.statusName === 'Actif' ? 'color-green' : 'color-grey'">
+              {{row.statusName === 'Actif' ? 'toggle_on' : 'toggle_off'}}
+            </mat-icon>
+          </span>
+        </div>
+  
+        <mat-action-row class="px-2">
+          <div class="basis-1/2 px-2"></div>
+          <div class="basis-1/2 px-2">
+            <button mat-raised-button type="button" color="primary" (click)="open(row)" class="w-100">Ouvrir</button>
+          </div>
+        </mat-action-row>
+      </mat-expansion-panel>
+    </mat-accordion>
+  
+    <mat-paginator 
+      style="background: transparent"
+      [length]="total"
+      [pageSize]="pageSize" 
+      (page)="onChangePage({'pageSize': $event.pageSize, 'offset': $event.pageIndex})">
+    </mat-paginator>
+  </div>
+</div>

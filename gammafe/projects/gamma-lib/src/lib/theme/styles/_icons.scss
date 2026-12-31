@@ -1,0 +1,73 @@
+@mixin icon-css($url, $width: 16px, $height: 16px) {
+  display: inline-block;
+  cursor: pointer;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position-x: center;
+  background-image: url($url);
+  width: $width;
+  height: $height;
+}
+
+.icon-like {
+  @include icon-css('/assets/icons/like.svg');
+}
+
+.icon-love {
+  @include icon-css('/assets/icons/love.svg');
+}
+
+.icon-haha {
+  @include icon-css('/assets/icons/haha.svg');
+}
+
+.icon-wow {
+  @include icon-css('/assets/icons/wow.svg');
+}
+
+.icon-care {
+  @include icon-css('/assets/icons/care.svg');
+}
+
+.icon-sad {
+  @include icon-css('/assets/icons/sad.svg');
+}
+
+.icon-angry {
+  @include icon-css('/assets/icons/angry.svg');
+}
+
+.icon-gamma {
+  @extend .menu-icon;
+  background-image: url('/assets/img/logo.png');
+}
+
+.menu-icon {
+  height: 38px;
+  width: 38px;
+  display: inline-block;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.icon-outline {
+  position: relative;
+  .mat-icon {
+    font-size: 32px;
+  }
+  .mat-icon:nth-child(2) {
+    position: absolute;
+    font-size: 12px;
+    left: 8px;
+    top: -11px;
+  }
+}
+
+.mat-icon.material-icons.default-user {
+  color: $color-orange;
+  width: 120px;
+  height: 120px;
+  font-size: 110px;
+}
+
+

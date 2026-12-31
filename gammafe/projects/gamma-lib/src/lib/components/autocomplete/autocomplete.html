@@ -1,0 +1,43 @@
+<ng-container *ngIf="multipleSelection; else singleAutoComplete">
+  <mat-form-field class="w-100">
+    <mat-chip-grid #chipGrid>
+      @for (item of multipleSelectedValues; track item) {
+        <mat-chip-row (removed)="removeValue(item)">
+          {{getDisplayName(item)}}
+          <button matChipRemove [attr.aria-label]="'remove ' + getDisplayName(item)">
+            <mat-icon>cancel</mat-icon>
+          </button>
+        </mat-chip-row>
+      }
+    </mat-chip-grid>
+    <input matInput [placeholder]="placeholder + (required ? ' *' : '')"
+      #trigger="matAutocompleteTrigger"
+      [formControl]="autoCompleteControl"
+      [matChipInputFor]="chipGrid"
+      [matAutocomplete]="auto"
+      (click)="trigger.openPanel();"/>
+
+  </mat-form-field>
+</ng-container>
+
+<ng-template #singleAutoComplete>
+  <mat-form-field class="w-100">
+    <input matInput [placeholder]="placeholder + (required ? ' *' : '')"
+      autocomplete="new-password"
+      #autoCompleteInput
+      #trigger="matAutocompleteTrigger"
+      [formControl]="autoCompleteControl"
+      [matAutocomplete]="auto"
+      (click)="trigger.openPanel();"
+      (blur)="forceValueSelection()"
+      />
+    <mat-error *ngIf="autoCompleteControl.hasError('required')">
+      {{ placeholder ? placeholder + ' est requis' : 'Ce champ est requis' }}</mat-error>
+  </mat-form-field>
+</ng-template>
+
+<mat-autocomplete #auto="matAutocomplete" (optionSelected)="addValue($event)">
+  <mat-option *ngFor="let item of filteredValues | async" [value]="item">
+    {{item[valueField]}}
+  </mat-option>
+</mat-autocomplete>

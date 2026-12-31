@@ -1,0 +1,15 @@
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Data.Contracts\obj\Debug\net9.0\Gamma.Data.Contracts.csproj.AssemblyReference.cache
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Data.Contracts\obj\Debug\net9.0\Gamma.Data.Contracts.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Data.Contracts\obj\Debug\net9.0\Gamma.Data.Contracts.AssemblyInfoInputs.cache
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Data.Contracts\obj\Debug\net9.0\Gamma.Data.Contracts.AssemblyInfo.cs
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Data.Contracts\obj\Debug\net9.0\Gamma.Data.Contracts.csproj.CoreCompileInputs.cache
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Data.Contracts\bin\Debug\net9.0\Gamma.Data.Contracts.deps.json
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Data.Contracts\bin\Debug\net9.0\Gamma.Data.Contracts.dll
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Data.Contracts\bin\Debug\net9.0\Gamma.Data.Contracts.pdb
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Data.Contracts\bin\Debug\net9.0\Gamma.Data.Entities.dll
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Data.Contracts\bin\Debug\net9.0\Gamma.Data.Entities.pdb
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Data.Contracts\obj\Debug\net9.0\Gamma.Da.6255D70A.Up2Date
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Data.Contracts\obj\Debug\net9.0\Gamma.Data.Contracts.dll
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Data.Contracts\obj\Debug\net9.0\refint\Gamma.Data.Contracts.dll
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Data.Contracts\obj\Debug\net9.0\Gamma.Data.Contracts.pdb
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Data.Contracts\obj\Debug\net9.0\ref\Gamma.Data.Contracts.dll

@@ -1,0 +1,10 @@
+<div class="flex-row breadcrumb p-2">
+  <a routerLink="/" class="flex-row justify-start items-center content-center breadcrumb-item" (click)="closeSubMenus()">
+    <mat-icon>home</mat-icon>
+    <span class="breadcrumb-title">Accueil</span>
+  </a>
+  <div *ngFor="let breadcrumb of breadcrumbs; let i = index;" class="flex-row justify-start items-center content-center breadcrumb-item">
+    <a [hidden]="i == (breadcrumbs.length - 1)" [routerLink]="[breadcrumb.url]">{{breadcrumb.name}}</a>   
+    <span [hidden]="i != (breadcrumbs.length - 1)" class="breadcrumb-title active">{{breadcrumb.name}}</span>
+  </div> 
+</div>

@@ -1,0 +1,75 @@
+<div mat-dialog-title>{{title}}</div>
+
+<form [formGroup]="form" class="mat-dialog-body">  
+  <mat-dialog-content>
+    <div class="flex-row flex-wrap">
+      <div class="sm:basis-1/2 px-2">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Expéditeur</mat-label>
+          <input matInput formControlName="sender">
+        </mat-form-field>
+      </div>
+
+      <div class="sm:basis-1/2 px-2">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Localisation</mat-label>
+          <input matInput formControlName="location">
+        </mat-form-field>
+      </div>
+
+      <div class="sm:basis-1/2 px-2">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Date de publication</mat-label>
+          <input matInput placeholder="JJ/MM/AAAA" [matDatepicker]="picker" formControlName="publicationDate">
+          <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
+      </div>
+
+      <div class="sm:basis-1/2 px-2">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Heure de publication</mat-label>
+          <input matInput mask="Hh:m0" [showMaskTyped] = "true" [dropSpecialCharacters]="false" formControlName="publicationTime">
+        </mat-form-field>
+      </div>
+
+      <div class="basis-full px-2">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Lien vers la publication</mat-label>
+          <input matInput formControlName="publicationLink">
+        </mat-form-field>
+      </div>
+
+      <div class="px-2">
+        <mat-form-field appearance="outline" class="w-100 transparent-area">
+          <mat-label>Texte</mat-label>
+          <textarea matInput rows="5" formControlName="message"></textarea>
+        </mat-form-field>
+      </div>
+    </div>
+  </mat-dialog-content>
+
+  <div mat-dialog-actions class="flex-row justify-evenly items-stretch content-stretch p-3">
+    <div class="cancelAction">
+      <button mat-raised-button #cancelButton 
+        (click)="onClose()"
+        (keydown.arrowright)="submitButton.focus()">
+        Annuler
+      </button>
+    </div>
+
+    <div class="submitAction">
+      <button mat-raised-button #submitButton
+        class="primary-color"
+        (keydown.arrowleft)="cancelButton.focus()"
+        (click)="onConfirm()">
+        <i class="icon-publish mr-2"></i>
+        Publier
+      </button>
+    </div>
+  </div>
+</form>
+
+<button mat-icon-button class="mat-dialog-close-btn" (click)="onClose()">
+  <mat-icon>close</mat-icon>
+</button>

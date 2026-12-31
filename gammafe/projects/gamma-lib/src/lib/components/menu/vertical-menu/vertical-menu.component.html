@@ -1,0 +1,70 @@
+<div *ngFor="let menu of parentMenu" class="menu-item">
+  <ng-template
+    *ngxPermissionsOnly="menu.permissions; then menuItem"
+  >
+  </ng-template>
+
+  <ng-template #menuItem>
+    <div *ngIf="fullDisplay">
+      <a *ngIf="menu.routerLink && !menu.hasSubMenu" mat-button
+        [ngClass]="menu.selected ? 'flex-row justify-center items-center content-center menu-button-selected' : 'flex-row justify-center items-center content-center menu-button'"
+        [routerLink]="[menu.routerLink]" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact:true}"
+        [matTooltip]="menu.title" matTooltipPosition="after" [matTooltipDisabled]="(settings.menuType=='mini') ? 'false' : 'true'"
+        (click)="onClick(menu)" [id]="'menu-item-'+menu.id" color="primary">
+        <span class="flex-row text-left">
+          <span class="menu-icon-content text-left"><mat-icon class="menu-icon align-center">{{menu.icon}}</mat-icon> {{menu.title}}</span>
+        </span>
+      </a>
+    
+      <a *ngIf="menu.href && !menu.subMenu" mat-button
+        [ngClass]="menu.selected ? 'flex-row justify-center items-center content-center menu-button-selected' : 'flex-row justify-center items-center content-center menu-button'"
+        [attr.href]="menu.href || ''" [attr.target]="menu.target || ''"
+        [matTooltip]="menu.title" matTooltipPosition="after" [matTooltipDisabled]="(settings.menuType=='mini') ? 'false' : 'true'"
+        (click)="onClick(menu)" [id]="'menu-item-'+menu.id" color="primary">
+        <span class="flex-row text-left">
+          <span class="menu-icon-content text-left"><mat-icon class="menu-icon align-center">{{menu.icon}}</mat-icon> {{menu.title}}</span>
+        </span>
+      </a>
+    
+      <a *ngIf="menu.hasSubMenu" mat-button
+        [ngClass]="menu.selected ? 'flex-row justify-center items-center content-center menu-button-selected' : 'flex-row justify-center items-center content-center menu-button'"
+        [matTooltip]="menu.title" matTooltipPosition="after" [matTooltipDisabled]="(settings.menuType=='mini') ? 'false' : 'true'"
+        (click)="onClick(menu)" [id]="'menu-item-'+menu.id" color="primary">
+        <span class="flex-row text-left">
+          <span class="menu-icon-content text-left"><mat-icon class="menu-icon align-center">{{menu.icon}}</mat-icon> {{menu.title}}</span>
+        </span>
+        <mat-icon class="menu-expand-icon transition-2 mt-1">arrow_drop_down</mat-icon>
+      </a>
+    </div>
+    <div *ngIf="!fullDisplay">
+      <button *ngIf="menu.routerLink && !menu.hasSubMenu" mat-icon-button
+        [ngClass]="menu.selected ? 'flex-row justify-center items-center content-center mini-menu-button-selected' : 'flex-row justify-center items-center content-center mini-menu-button'"
+        [routerLink]="[menu.routerLink]" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact:true}"
+        [matTooltip]="menu.title" matTooltipPosition="after" [matTooltipDisabled]="(settings.menuType=='mini') ? 'false' : 'true'"
+        (click)="onClick(menu)" [id]="'menu-item-'+menu.id">
+          <mat-icon class="mini-menu-icon" color="primary">{{menu.icon}}</mat-icon>
+      </button>
+    
+      <button *ngIf="menu.href && !menu.subMenu" mat-icon-button
+        [ngClass]="menu.selected ? 'flex-row justify-center items-center content-center mini-menu-button-selected' : 'flex-row justify-center items-center content-center mini-menu-button'"
+        [attr.href]="menu.href || ''" [attr.target]="menu.target || ''"
+        [matTooltip]="menu.title" matTooltipPosition="after" [matTooltipDisabled]="(settings.menuType=='mini') ? 'false' : 'true'"
+        (click)="onClick(menu)" [id]="'menu-item-'+menu.id">
+        <mat-icon class="mini-menu-icon" color="primary">{{menu.icon}}</mat-icon>
+      </button>
+    
+      <button *ngIf="menu.hasSubMenu" mat-icon-button
+        [ngClass]="menu.selected ? 'flex-row justify-center items-center content-center mini-menu-button-selected' : 'flex-row justify-center items-center content-center mini-menu-button'"
+        [matTooltip]="menu.title" matTooltipPosition="after" [matTooltipDisabled]="(settings.menuType=='mini') ? 'false' : 'true'"
+        (click)="onClick(menu)" [id]="'menu-item-'+menu.id">
+        <mat-icon class="mini-menu-icon" color="primary">{{menu.icon}}</mat-icon>
+        <mat-icon class="menu-expand-icon transition-2 mt-1">arrow_drop_down</mat-icon>
+      </button>
+    </div>
+
+
+    <div *ngIf="menu.hasSubMenu" class="sub-menu" [id]="'sub-menu-'+menu.id">
+      <app-vertical-menu [menuItems]="menuItems" [parentMenu]="parentMenu" [menuParentId]="menu.id"></app-vertical-menu>
+    </div>
+  </ng-template>
+</div>

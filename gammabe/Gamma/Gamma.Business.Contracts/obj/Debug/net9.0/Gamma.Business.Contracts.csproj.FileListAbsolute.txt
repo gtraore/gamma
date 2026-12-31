@@ -1,0 +1,17 @@
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Business.Contracts\obj\Debug\net9.0\Gamma.Business.Contracts.csproj.AssemblyReference.cache
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Business.Contracts\obj\Debug\net9.0\Gamma.Business.Contracts.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Business.Contracts\obj\Debug\net9.0\Gamma.Business.Contracts.AssemblyInfoInputs.cache
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Business.Contracts\obj\Debug\net9.0\Gamma.Business.Contracts.AssemblyInfo.cs
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Business.Contracts\obj\Debug\net9.0\Gamma.Business.Contracts.csproj.CoreCompileInputs.cache
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Business.Contracts\bin\Debug\net9.0\Gamma.Business.Contracts.deps.json
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Business.Contracts\bin\Debug\net9.0\Gamma.Business.Contracts.dll
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Business.Contracts\bin\Debug\net9.0\Gamma.Business.Contracts.pdb
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Business.Contracts\bin\Debug\net9.0\Gamma.Business.Models.dll
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Business.Contracts\bin\Debug\net9.0\Gamma.Data.Entities.dll
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Business.Contracts\bin\Debug\net9.0\Gamma.Business.Models.pdb
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Business.Contracts\bin\Debug\net9.0\Gamma.Data.Entities.pdb
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Business.Contracts\obj\Debug\net9.0\Gamma.Bu.9EEE202E.Up2Date
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Business.Contracts\obj\Debug\net9.0\Gamma.Business.Contracts.dll
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Business.Contracts\obj\Debug\net9.0\refint\Gamma.Business.Contracts.dll
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Business.Contracts\obj\Debug\net9.0\Gamma.Business.Contracts.pdb
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Business.Contracts\obj\Debug\net9.0\ref\Gamma.Business.Contracts.dll

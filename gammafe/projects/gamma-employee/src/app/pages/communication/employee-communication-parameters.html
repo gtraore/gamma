@@ -1,0 +1,114 @@
+<app-content-header 
+  [customIcon]="'menu-parameters'"
+  [title]="title"
+  [hideBreadcrumb]="false"
+  [hasBgImage]="true" 
+  [class]="'pb-4'"></app-content-header>
+
+<mat-toolbar class="flex-row flex-wrap justify-between items-center content-center px-2 content-toolbar">
+  <div class="flex-row">
+    <button mat-button (click)="newTemplate()">
+      <mat-icon>add</mat-icon> Ajouter
+    </button>
+  </div>
+</mat-toolbar>
+
+<form [formGroup]="searchForm" class="flex-column p-3">
+  <ngx-datatable
+    #table
+    class="hidden gt-xs:block material"
+    [rows]="pageRows"
+    [count]="total"
+    [offset]="pageOffset"
+    [limit]="pageSize"
+    [externalPaging]="true"
+    [sorts]="[sort]"
+    [sortType]="'single'"
+    [columnMode]="'force'"
+    [headerHeight]="50"
+    [footerHeight]="50"
+    [rowHeight]="'auto'"
+    [loadingIndicator]="loadingIndicator"
+    [messages]="{
+      emptyMessage: 'Aucune information',
+      totalMessage: ' au total'
+    }"
+    (page)="onChangePage($event)"
+    (sort)="onSort($event)"
+  >
+    <ngx-datatable-column name="Sujet" maxWidth="320">
+      <ng-template let-row="row" ngx-datatable-cell-template>
+        {{row.subject}}
+      </ng-template>
+    </ngx-datatable-column>
+
+    <ngx-datatable-column name="Type" maxWidth="150">
+      <ng-template let-row="row" ngx-datatable-cell-template>
+        {{templateTypeMap[row.type]}}
+      </ng-template>
+    </ngx-datatable-column>
+
+    <ngx-datatable-column name="Message">
+      <ng-template let-row="row" ngx-datatable-cell-template>
+        {{row.message}}
+      </ng-template>
+    </ngx-datatable-column>
+
+    <ngx-datatable-column name="Statut" maxWidth="200">
+      <ng-template let-row="row" ngx-datatable-cell-template>
+        {{row.status === 1 ? 'Actif' : 'Inactif'}}
+      </ng-template>
+    </ngx-datatable-column>
+
+    <ngx-datatable-column name="Actions" [sortable]="false" maxWidth="200">
+      <ng-template let-row="row" ngx-datatable-cell-template>
+        <button mat-icon-button (click)="editTemplate(row)">
+          <!-- <svg-icon [key]="'view'" class="color-orange" fontSize="22px"></svg-icon> -->
+        </button>
+
+        <button mat-icon-button (click)="deleteTemplate(row)">
+          <!-- <svg-icon [key]="'delete'" class="color-orange" fontSize="18px"></svg-icon> -->
+        </button>
+      </ng-template>
+    </ngx-datatable-column>
+  </ngx-datatable>
+
+  <div class="hidden xs:block">
+    <mat-accordion multi="true">
+      <mat-expansion-panel 
+        *ngFor="let row of pageRows"
+        class="mx-2 table-expansion-panel">
+        <mat-expansion-panel-header class="px-3">
+          <mat-panel-title>{{row.subject}}</mat-panel-title>
+        </mat-expansion-panel-header>
+
+        <div class="flex-row flex-wrap p-2">
+          <span class="basis-full px-2 text-bold">Message</span>
+          <span class="basis-full px-2">{{row.message}}</span>
+        </div>
+
+        <div class="flex-row flex-wrap p-2">
+          <span class="basis-full px-2 text-bold">Statut</span>
+          <span class="basis-full px-2">{{row.status === 1 ? 'Actif' : 'Inactif'}}</span>
+        </div>
+
+        <mat-action-row class="px-2">
+          <div class="basis-1/2 px-2">
+            <button mat-raised-button type="button" color="warn" (click)="deleteTemplate(row)" class="w-100">Supprimer</button>
+          </div>
+
+          <div class="basis-1/2 px-2">
+            <button mat-raised-button type="button" color="primary" (click)="editTemplate(row)" class="w-100">Modifier</button>
+          </div>
+        </mat-action-row>
+      </mat-expansion-panel>
+    </mat-accordion>
+
+    <mat-paginator 
+      style="background: transparent"
+      [length]="total"
+      [pageSize]="pageSize" 
+      (page)="onChangePage({'pageSize': $event.pageSize, 'offset': $event.pageIndex})">
+    </mat-paginator>
+  </div>
+</form>

@@ -1,0 +1,82 @@
+<div mat-dialog-title *ngIf="!isCreation">Modification d'ingrédient</div>
+<div mat-dialog-title *ngIf="isCreation">Nouvel ingrédient</div>
+
+<form [formGroup]="form" class="mat-dialog-body">
+  <mat-dialog-content>
+    <div class="flex-column">
+      <ng-container *ngIf="!isCreation">
+        <div class="justify-center items-center content-center p-3">
+          <div *ngIf="hasPhoto"> 
+            <img src="{{ingredient?.photoPath}}" alt="image" (click)="openFile()" height="100px">
+            <input type="file" name="file" style="display:none" id="photoSelector"
+                (change)="onFileUpload($event)" accept=".jpg,.jpeg,.png,.gif,.bmp"
+                placeholder="Téléverser une photo">
+          </div>
+        </div>
+        <div class="basis-full px-2">
+          <mat-slide-toggle formControlName="isActive" class="my-3" labelPosition="after">
+            {{form.controls['isActive'].value ? 'Actif' : 'Inactif'}}
+          </mat-slide-toggle>
+        </div>
+      </ng-container>
+
+      <div class="basis-full px-2">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Type *</mat-label>
+          <mat-select formControlName="type">
+            <mat-option *ngFor="let type of typeList" [value]="type.value">
+              {{type.name}}
+            </mat-option>
+          </mat-select>
+  
+          <mat-error *ngIf="form.controls['type'].hasError('required')">
+            Le type est requis
+          </mat-error>
+  
+          <mat-icon matSuffix class="mat-error" *ngIf="form.controls['type'].invalid && (form.controls['type'].dirty || form.controls['type'].touched)">
+            error_outline
+          </mat-icon>
+        </mat-form-field>
+      </div>
+
+      <div class="basis-full px-2">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Nom *</mat-label>
+          <input matInput formControlName="name">
+          
+          <mat-error *ngIf="form.controls['name'].hasError('required')">
+            Le nom est requis
+          </mat-error>
+  
+          <mat-icon matSuffix class="mat-error" *ngIf="form.controls['name'].invalid && (form.controls['name'].dirty || form.controls['name'].touched)">
+            error_outline
+          </mat-icon>
+        </mat-form-field>
+      </div>
+    </div>
+  </mat-dialog-content>
+
+  <div mat-dialog-actions class="flex-row justify-evenly items-stretch content-stretch p-3">
+    <div class="cancelAction">
+      <button mat-raised-button #cancelButton 
+        (click)="onClose()"
+        (keydown.arrowright)="submitButton.focus()">
+        Annuler
+      </button>
+    </div>
+
+    <div class="submitAction">
+      <button mat-raised-button #submitButton
+        class="primary-color"
+        (keydown.arrowleft)="cancelButton.focus()"
+        (click)="onConfirm()">
+        <i class="icon-save mr-2"></i>
+        Enregistrer
+      </button>
+    </div>
+  </div>
+</form>
+
+<button mat-icon-button class="mat-dialog-close-btn" (click)="onClose()">
+  <mat-icon>close</mat-icon>
+</button>

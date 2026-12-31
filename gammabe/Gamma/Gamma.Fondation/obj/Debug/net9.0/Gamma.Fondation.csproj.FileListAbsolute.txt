@@ -1,0 +1,12 @@
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Fondation\bin\Debug\net9.0\Gamma.Fondation.deps.json
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Fondation\bin\Debug\net9.0\Gamma.Fondation.dll
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Fondation\bin\Debug\net9.0\Gamma.Fondation.pdb
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Fondation\obj\Debug\net9.0\Gamma.Fondation.csproj.AssemblyReference.cache
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Fondation\obj\Debug\net9.0\Gamma.Fondation.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Fondation\obj\Debug\net9.0\Gamma.Fondation.AssemblyInfoInputs.cache
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Fondation\obj\Debug\net9.0\Gamma.Fondation.AssemblyInfo.cs
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Fondation\obj\Debug\net9.0\Gamma.Fondation.csproj.CoreCompileInputs.cache
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Fondation\obj\Debug\net9.0\Gamma.Fondation.dll
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Fondation\obj\Debug\net9.0\refint\Gamma.Fondation.dll
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Fondation\obj\Debug\net9.0\Gamma.Fondation.pdb
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Fondation\obj\Debug\net9.0\ref\Gamma.Fondation.dll

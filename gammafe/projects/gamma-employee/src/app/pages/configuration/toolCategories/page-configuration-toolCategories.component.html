@@ -1,0 +1,79 @@
+<app-content-header
+  [customIcon]="'icon-configuration'"
+  [title]="'Configuration des catégories d\'outil'"
+  [hideBreadcrumb]="false"
+  [hasBgImage]="true"
+  [class]="'pb-4'"
+></app-content-header>
+
+<mat-toolbar class="flex-row flex-wrap justify-between items-center content-center px-3 content-toolbar">
+  <div></div>
+  <div>
+    <button mat-button (click)="create()">
+      <i class="icon-add-provider mr-2"></i>Ajouter
+    </button>
+  </div>
+</mat-toolbar>
+
+<div class="p-3">
+	<ngx-datatable
+    #table
+    class="hidden gt-xs:block material"
+    [rows]="pageRows"
+    [count]="total"
+    [offset]="pageOffset"
+    [limit]="pageSize"
+    [externalPaging]="true"
+    [sorts]="[{prop: 'name', dir: 'asc'}]"
+    [columnMode]="'force'"
+    [headerHeight]="50"
+    [footerHeight]="50"
+    [rowHeight]="'auto'"
+    [loadingIndicator]="loadingIndicator"
+    [messages]="{
+      emptyMessage: 'Aucune information',
+      totalMessage: ' au total'
+    }"
+    (page)="onChangePage($event)"
+  >
+    <ngx-datatable-column name="Nom" [headerClass]="'col-subject'" [cellClass]="'col-subject'">
+      <ng-template let-row="row" ngx-datatable-cell-template>
+        <span>{{row.name}}</span>
+      </ng-template>
+    </ngx-datatable-column>
+
+    <ngx-datatable-column name="Actions" [sortable]="false" [headerClass]="'col-action'" [cellClass]="'col-action'">
+      <ng-template let-row="row" ngx-datatable-cell-template>
+        <button mat-icon-button aria-label="Edit" (click)="edit(row)">
+          <i class="icon-edit"></i>
+        </button>
+      </ng-template>
+    </ngx-datatable-column>
+  </ngx-datatable>
+  
+  <div class="hidden xs:block">
+    <mat-accordion multi="true">
+      <mat-expansion-panel 
+        *ngFor="let row of pageRows"
+        class="mx-2 table-expansion-panel">
+        <mat-expansion-panel-header class="px-3">
+          <mat-panel-title>{{row.name}}</mat-panel-title>
+        </mat-expansion-panel-header>
+  		
+        <mat-action-row class="px-2">
+          <div class="basis-1/2 px-2"></div>
+          <div class="basis-1/2 px-2">
+            <button mat-raised-button type="button" color="primary" (click)="edit(row)" class="w-100">Ouvrir</button>
+          </div>
+        </mat-action-row>
+      </mat-expansion-panel>
+    </mat-accordion>
+
+    <mat-paginator 
+      style="background: transparent"
+      [length]="total"
+      [pageSize]="pageSize" 
+      (page)="onChangePage({'pageSize': $event.pageSize, 'offset': $event.pageIndex})">
+    </mat-paginator>
+  </div>
+</div>

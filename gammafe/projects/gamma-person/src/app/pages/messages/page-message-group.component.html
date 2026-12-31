@@ -1,0 +1,74 @@
+<mat-toolbar class="flex-row flex-wrap justify-between items-center content-center px-3 content-toolbar primary-color mat-elevation-z1">
+    <div>
+      {{groupConversation?.conversationTitle}}
+    </div>
+    <div>
+      <button mat-button class="justify-center items-start content-start" (click)="openGroup()"><mat-icon>info</mat-icon> Infos</button>
+    </div>
+  </mat-toolbar>
+
+  <div class="flex-row flex-wrap message-start message-page">
+        <mat-card class="basis-full p-0 message message-list">
+            <ng-scrollbar>
+                <mat-drawer-container id="message-container" class="message-container">
+                    <mat-list #messageList class="p-0" >
+                        <mat-list-item *ngFor="let content of contents" class="h-100">
+                            <div *ngIf="!isSender(content.senderUserId)" class="flex-row">
+                                <div>
+                                    <a (click)="openPerson(content.senderUserId)"><img matListAvatar [src]="'assets/img/users/default-user.jpg'"></a>
+                                </div>
+                                <div>
+                                    <p matLine class="message">
+                                        <span [id]="'message-content-'+content.id" class="message-content bg-secondary" color="primary" [innerHTML]="toDisplayContentWithName(content.senderUserId, content.senderUserName, content.content, 'message-content-'+content.id)">
+                                        </span>
+                                    </p>                             
+                                    <p matLine class="message-date">
+                                        <a (click)="switchFormat('message-info-'+content.id)"><div [id]="'message-info-'+content.id" color="primary" class="meta-info px-2">{{ toDisplayFormat(content.creationTime) }}</div></a>
+                                    </p> 
+                                </div>
+                            </div>
+                            <div *ngIf="isSender(content.senderUserId)" class="flex-row" style="margin-left: auto">
+                                <div>
+                                    <p matLine class="justify-end items-center content-center message">
+                                        <span [id]="'message-content-'+content.id" class="message-content bg-accent" [innerHTML]="toDisplayContent(content.content, 'message-content-'+content.id)">
+                                        </span>
+                                    </p>                             
+                                    <p matLine class="justify-end items-center content-center message-date">
+                                        <a (click)="switchFormat('message-info-'+content.id)"><div [id]="'message-info-'+content.id" color="primary" class="meta-info px-2">{{ toDisplayFormat(content.creationTime) }}</div></a>
+                                    </p> 
+                                </div>
+                                <div>
+                                    <img matListAvatar [src]="'assets/img/users/default-user.jpg'">
+                                </div>
+                            </div>
+                        </mat-list-item>
+                    </mat-list>
+                </mat-drawer-container>
+            </ng-scrollbar>
+        </mat-card>
+  </div>
+  <mat-card class="message-actions"> 
+      <div class="flex-row justify-between items-center content-center">
+          <div class="basis-full">
+            <mat-form-field appearance="outline" class="w-100">
+                <textarea matInput 
+                [(ngModel)]="newContent"
+                (ngModelChange)="onNewContentChange($event)"
+                placeholder="Entrez un message"
+                matTextareaAutosize 
+                matAutosizeMinRows="2"
+                matAutosizeMaxRows="3"
+                maxlength="8000">
+                </textarea>
+            </mat-form-field>
+          </div>
+          <div  class="flex-row justify-center items-end content-end">
+              <button mat-icon-button color="primary" type="button">
+                  <mat-icon>attach_file</mat-icon>
+              </button>
+              <button [disabled]="!canPublish" mat-mini-fab color="accent" type="button" (click)="sendMessage()">
+                  <mat-icon>send</mat-icon>
+              </button>
+          </div>
+      </div>
+  </mat-card>

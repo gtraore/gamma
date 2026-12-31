@@ -1,0 +1,12 @@
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Service.Clients\bin\Debug\net9.0\Gamma.Service.Clients.deps.json
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Service.Clients\bin\Debug\net9.0\Gamma.Service.Clients.dll
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Service.Clients\bin\Debug\net9.0\Gamma.Service.Clients.pdb
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Service.Clients\obj\Debug\net9.0\Gamma.Service.Clients.csproj.AssemblyReference.cache
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Service.Clients\obj\Debug\net9.0\Gamma.Service.Clients.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Service.Clients\obj\Debug\net9.0\Gamma.Service.Clients.AssemblyInfoInputs.cache
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Service.Clients\obj\Debug\net9.0\Gamma.Service.Clients.AssemblyInfo.cs
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Service.Clients\obj\Debug\net9.0\Gamma.Service.Clients.csproj.CoreCompileInputs.cache
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Service.Clients\obj\Debug\net9.0\Gamma.Service.Clients.dll
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Service.Clients\obj\Debug\net9.0\refint\Gamma.Service.Clients.dll
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Service.Clients\obj\Debug\net9.0\Gamma.Service.Clients.pdb
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Service.Clients\obj\Debug\net9.0\ref\Gamma.Service.Clients.dll

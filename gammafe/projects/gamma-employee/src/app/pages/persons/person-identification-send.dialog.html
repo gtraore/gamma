@@ -1,0 +1,79 @@
+<div mat-dialog-title>Identifications personne</div>
+
+<div class="mat-dialog-body">
+  <div class="flex-row flex-wrap mb-2">
+    <div class="flex-row flex-wrap justify-between items-start content-start sm:basis-3/5">
+      <div class="basis-1/2 p-2">
+        <span class="label">Prénom :</span>
+      </div>
+
+      <div class="basis-1/2 p-2">
+        <span>{{person.firstName}}</span>
+      </div>
+
+      <div class="basis-1/2 p-2">
+        <span class="label">Nom :</span>
+      </div>
+
+      <div class="basis-1/2 p-2">
+        <span>{{person.name}}</span>
+      </div>
+
+      <div class="basis-1/2 p-2">
+        <span class="label">Date de naissance :</span>
+      </div>
+
+      <div class="basis-1/2 p-2">
+        <span>{{person.birthDate | dateFormat: 'DD/MM/YYYY'}}</span>
+      </div>
+
+      <div class="basis-full p-2">
+        <button mat-raised-button (click)="onClose()">
+          <i class="icon-print-black mr-2"></i>
+          Envoyer par Mail / SMS
+        </button>
+      </div>
+    </div>
+    
+  <div mat-dialog-actions class="flex-row justify-center items-center content-center p-3">
+    <button mat-raised-button class="primary-color" (click)="onClose()">
+      Terminer
+    </button>
+  </div>
+</div>
+
+<button mat-icon-button class="mat-dialog-close-btn" (click)="onClose()">
+  <mat-icon>close</mat-icon>
+</button>
+
+<div [id]="'personProfile'" [class.hide]="true"> 
+  <div class="v4179_0">
+    <span class="v4179_1">Informations de la personne</span>
+    <span class="v4179_2">QR code du profil</span>
+    <div class="v4179_3">
+      <img src="/assets/img/INSP_logo.png" class="logo-INSP" />
+    </div>
+    <div class="v4179_4">
+      <div class="v4179_5">
+        <div class="v4179_6"></div>
+        <span class="v4179_7"></span>
+      </div>
+    </div>
+    <span class="v4179_11">Informations du profil</span>
+    <span class="v4179_12">Nom:</span>
+    <span class="v4179_13">{{person.name}}</span>
+    <div class="v4179_17">
+      <span class="v4179_18">Prénom:</span>
+      <span class="v4179_19">{{person.firstName}}</span>
+    </div>
+    <div class="v4179_20">
+      <span class="v4179_21">Date de naissance:</span>
+      <span class="v4180_9">Nationalité:</span>
+      <span class="v4179_22">{{person.birthDate | dateFormat: 'DD/MM/YYYY'}}</span>
+    </div>
+    <div class="v4179_24">
+    </div>
+    <div class="v4179_25"></div>
+    <div class="v4179_26"></div>
+  </div>
+</div>

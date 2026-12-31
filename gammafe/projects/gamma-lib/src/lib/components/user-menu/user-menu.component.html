@@ -1,0 +1,32 @@
+<button mat-icon-button [matMenuTriggerFor]="userMenu" #userMenuTrigger="matMenuTrigger" >
+  <div class="flex-column justify-center items-center content-center user-block text-center px-2">
+    <span *ngIf="user.photo">
+      <img src="{{user.photo}}" alt="user-image">
+    </span>
+    <span *ngIf="!user.photo">
+    <img src="assets/img/users/default-user.jpg" alt="user-image">
+    </span>
+  </div>
+</button>
+
+<mat-menu #userMenu="matMenu" [overlapTrigger]="false" class="toolbar-dropdown-menu user-menu">
+  <mat-card class="flex-row justify-around items-center content-center user-info p-0">
+    <div class="flex-column justify-center items-center content-center">
+      <h2>{{user.firstName}} {{user.name}}</h2>
+    </div>
+  </mat-card>
+
+  <mat-divider></mat-divider>
+
+  <a mat-menu-item (click)="openModifyPasswordDialog()"> 
+    <mat-icon>password</mat-icon>
+    <span>Modifier le mot de passe</span> 
+  </a>
+
+  <mat-divider></mat-divider>
+
+  <a mat-menu-item (click)="disconnect()"> 
+    <mat-icon>power_settings_new</mat-icon>
+    <span>Déconnexion</span> 
+  </a>
+</mat-menu>

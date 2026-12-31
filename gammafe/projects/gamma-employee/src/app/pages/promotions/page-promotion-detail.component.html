@@ -1,0 +1,196 @@
+<app-content-header
+  [customIcon]="'icon-clients'"
+  [title]="'Promotion'"
+  [hideBreadcrumb]="false"
+  [hasBgImage]="true"
+  [class]="'pb-4'"
+></app-content-header>
+
+<mat-toolbar class="flex-row flex-wrap justify-between items-center content-center px-3 content-toolbar">
+  <div>
+    <button mat-button (click)="goBack()">
+      <i class="icon-back mr-2"></i>Retour
+    </button>
+  </div>
+  <div>
+    <button mat-button (click)="submit()">
+      <mat-icon>save</mat-icon>
+      Enregistrer
+    </button>
+  </div>
+</mat-toolbar>
+
+<form [formGroup]="form" class="flex-column p-3">
+  <ng-container *ngIf="!isCreation">
+    <div *ngIf="hasPhoto" class="justify-center items-center content-center p-3"> 
+        <img src="{{promotionDetail?.photoPath}}" alt="image" (click)="openFile()" height="100px">
+        <input type="file" name="file" style="display:none" id="photoSelector"
+            (change)="onFileUpload($event)" accept=".jpg,.jpeg,.png,.gif,.bmp"
+            placeholder="Téléverser une photo">
+    </div>
+    <div class="sm:basis-1/2 px-2">
+      <mat-slide-toggle formControlName="isActive" class="my-3" labelPosition="after">
+        {{form.controls['isActive'].value ? 'Actif' : 'Inactif'}}
+      </mat-slide-toggle>
+    </div>
+
+    <div class="sm:basis-1/2"></div>
+  </ng-container>
+
+  <div class="flex-column gt-xs:flex-row gt-xs:flex-wrap">
+    <div class="sm:basis-1/2 px-2">
+      <autocomplete placeholder="Fournisseur" [values]="providers" required="true"
+          idField="id" valueField="name" formControlName="providerId">
+      </autocomplete>
+    </div>
+
+    <div class="sm:basis-1/2"></div>
+
+    <div class="sm:basis-1/2 px-2">
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Type d'article *</mat-label>
+        <mat-select formControlName="articleType">
+          <mat-option *ngFor="let type of articleTypeList" [value]="type.value">
+            {{type.name}}
+          </mat-option>
+        </mat-select>
+
+        <mat-error *ngIf="form.controls['articleType'].hasError('required')">
+          Le type d'article est requis
+        </mat-error>
+
+        <mat-icon matSuffix class="mat-error" *ngIf="form.controls['articleType'].invalid && (form.controls['articleType'].dirty || form.controls['articleType'].touched)">
+          error_outline
+        </mat-icon>
+      </mat-form-field>
+    </div>
+
+    <div *ngIf="!isDishType&&!isProductType&&!isToolType" class="sm:basis-1/2 px-2">
+    </div>
+
+    <div *ngIf="isDishType" class="sm:basis-1/2 px-2">
+      <autocomplete placeholder="Plat" [values]="dishes" required="true"
+          idField="id" valueField="name" formControlName="dishId">
+      </autocomplete>
+    </div>
+
+    <div *ngIf="isProductType" class="sm:basis-1/2 px-2">
+      <autocomplete placeholder="Produit" [values]="products" required="true"
+          idField="id" valueField="name" formControlName="productId">
+      </autocomplete>
+    </div>
+
+    <div *ngIf="isToolType" class="sm:basis-1/2 px-2">
+      <autocomplete placeholder="Outil" [values]="tools" required="true"
+          idField="id" valueField="name" formControlName="toolId">
+      </autocomplete>
+    </div>
+
+    <div class="px-2">
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Description</mat-label>
+        <input matInput formControlName="description">
+      </mat-form-field>
+    </div>
+
+    <div class="sm:basis-1/2 px-2">
+      <mat-form-field class="w-100" appearance="outline">
+        <mat-label>Date de début *</mat-label>
+        <input matInput placeholder="JJ/MM/AAAA" [matDatepicker]="startTimePicker" formControlName="startTime">
+        <mat-datepicker-toggle matSuffix [for]="startTimePicker"></mat-datepicker-toggle>
+        <mat-datepicker #startTimePicker></mat-datepicker>
+        
+        <mat-error *ngIf="form.controls['startTime'].hasError('required') && (form.controls['startTime'].dirty || form.controls['startTime'].touched)">
+          * Ce champ est obligatoire
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="sm:basis-1/2 px-2">
+      <mat-form-field class="w-100" appearance="outline">
+        <mat-label>Date de fin</mat-label>
+        <input matInput placeholder="JJ/MM/AAAA" [matDatepicker]="endTimePicker" formControlName="endTime">
+        <mat-datepicker-toggle matSuffix [for]="endTimePicker"></mat-datepicker-toggle>
+        <mat-datepicker #endTimePicker></mat-datepicker>
+      </mat-form-field>
+    </div>
+
+    <div class="sm:basis-1/3 px-2">
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Type de promotion *</mat-label>
+        <mat-select formControlName="type">
+          <mat-option *ngFor="let type of typeList" [value]="type.value">
+            {{type.name}}
+          </mat-option>
+        </mat-select>
+
+        <mat-error *ngIf="form.controls['type'].hasError('required')">
+          Le type de promotion est requis
+        </mat-error>
+
+        <mat-icon matSuffix class="mat-error" *ngIf="form.controls['type'].invalid && (form.controls['type'].dirty || form.controls['type'].touched)">
+          error_outline
+        </mat-icon>
+      </mat-form-field>
+    </div>
+
+    <div *ngIf="!isAmountType&&!isRateType&&!isQuantityType" class="sm:basis-2/3 px-2">
+    </div>
+
+    <div *ngIf="isAmountType" class="sm:basis-2/3 px-2">
+      <mat-form-field class="w-100" appearance="outline">
+        <mat-label>Montant de rabais</mat-label>
+        <input matInput formControlName="discoutAmount">
+        <mat-error *ngIf="form.controls['discoutAmount'].hasError('invalidAmount') && (form.controls['discoutAmount'].dirty || form.controls['discoutAmount'].touched)">
+          Le montant de rabais n'a pas le bon format
+        </mat-error>
+
+        <mat-icon matSuffix class="mat-error" *ngIf="form.controls['discoutAmount'].invalid && (form.controls['discoutAmount'].dirty || form.controls['discoutAmount'].touched)">
+          error_outline
+        </mat-icon>
+      </mat-form-field>
+    </div>
+
+    <div *ngIf="isRateType" class="sm:basis-2/3 px-2">
+      <mat-form-field class="w-100" appearance="outline">
+        <mat-label>Pourcentage de rabais</mat-label>
+        <input matInput formControlName="discoutRate">
+        <mat-error *ngIf="form.controls['discoutRate'].hasError('integerValidator') && (form.controls['discoutRate'].dirty || form.controls['discoutRate'].touched)">
+          Le pourcentage de rabais n'a pas le bon format
+        </mat-error>
+
+        <mat-icon matSuffix class="mat-error" *ngIf="form.controls['discoutRate'].invalid && (form.controls['discoutRate'].dirty || form.controls['discoutRate'].touched)">
+          error_outline
+        </mat-icon>
+      </mat-form-field>
+    </div>
+
+    <div *ngIf="isQuantityType" class="sm:basis-1/3 px-2">
+      <mat-form-field class="w-100" appearance="outline">
+        <mat-label>Quantité commandée</mat-label>
+        <input matInput formControlName="orderQuantity">
+        <mat-error *ngIf="form.controls['orderQuantity'].hasError('integerValidator') && (form.controls['orderQuantity'].dirty || form.controls['orderQuantity'].touched)">
+          La quantité commandée n'a pas le bon format
+        </mat-error>
+
+        <mat-icon matSuffix class="mat-error" *ngIf="form.controls['orderQuantity'].invalid && (form.controls['orderQuantity'].dirty || form.controls['orderQuantity'].touched)">
+          error_outline
+        </mat-icon>
+      </mat-form-field>
+    </div>
+
+    <div *ngIf="isQuantityType" class="sm:basis-1/3 px-2">
+      <mat-form-field class="w-100" appearance="outline">
+        <mat-label>Quantité offerte</mat-label>
+        <input matInput formControlName="offerQuantity">
+        <mat-error *ngIf="form.controls['offerQuantity'].hasError('integerValidator') && (form.controls['offerQuantity'].dirty || form.controls['offerQuantity'].touched)">
+          La quantité offerte n'a pas le bon format
+        </mat-error>
+
+        <mat-icon matSuffix class="mat-error" *ngIf="form.controls['offerQuantity'].invalid && (form.controls['offerQuantity'].dirty || form.controls['offerQuantity'].touched)">
+          error_outline
+        </mat-icon>
+      </mat-form-field>
+    </div>
+  </div>
+</form>

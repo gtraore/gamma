@@ -1,0 +1,67 @@
+<div mat-dialog-title>Modification du message</div>
+
+<form [formGroup]="form" class="mat-dialog-body">
+  <mat-dialog-content>
+    <div class="flex-row flex-wrap">
+      <div class="basis-full px-2">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Sujet *</mat-label>
+          <input matInput formControlName="subject">
+
+          <mat-error *ngIf="form.controls['subject'].hasError('required') && (form.controls['subject'].dirty || form.controls['subject'].touched)">
+            Le sujet est requis
+          </mat-error>
+
+          <mat-icon matSuffix class="mat-error" *ngIf="form.controls['subject'].hasError('required') && (form.controls['subject'].dirty || form.controls['subject'].touched)">
+            error_outline
+          </mat-icon>
+        </mat-form-field>
+      </div>
+
+      <div class="basis-full px-2">
+        <mat-form-field appearance="outline" class="w-100">
+          <mat-label>Message *</mat-label>
+          <textarea matInput 
+            formControlName="message"
+            matTextareaAutosize 
+            matAutosizeMinRows="5"
+            matAutosizeMaxRows="10">
+          </textarea>
+
+          <mat-error *ngIf="form.controls['message'].hasError('required') && (form.controls['message'].dirty || form.controls['message'].touched)">
+            Le message est requis
+          </mat-error>
+
+          <mat-icon matSuffix class="mat-error" *ngIf="form.controls['message'].hasError('required') && (form.controls['message'].dirty || form.controls['message'].touched)">
+            error_outline
+          </mat-icon>
+        </mat-form-field>
+      </div>
+      
+    </div>
+  </mat-dialog-content>
+
+  <div mat-dialog-actions class="flex-row justify-evenly items-stretch content-stretch p-3">
+    <div class="cancelAction">
+      <button mat-raised-button #cancelButton 
+        (click)="onClose()"
+        (keydown.arrowright)="submitButton.focus()">
+        Annuler
+      </button>
+    </div>
+
+    <div class="submitAction">
+      <button mat-raised-button #submitButton
+        class="primary-color"
+        (keydown.arrowleft)="cancelButton.focus()"
+        (click)="onConfirm()">
+        <i class="icon-save mr-2"></i>
+        Enregistrer
+      </button>
+    </div>
+  </div>
+</form>
+
+<button mat-icon-button class="mat-dialog-close-btn" (click)="onClose()">
+  <mat-icon>close</mat-icon>
+</button>

@@ -1,0 +1,21 @@
+:host {
+  ::ng-deep {
+    .datatable-body-cell {
+      width: 100% !important;
+    }
+
+    .datatable-header-cell {
+      width: 100% !important;
+    }
+
+    .datatable-header-cell.col-date,
+    .datatable-body-cell.col-date {
+      max-width: 180px !important;
+    }
+
+    .datatable-header-cell.col-action,
+    .datatable-body-cell.col-action {
+      max-width: 140px !important;
+    }
+  }
+}

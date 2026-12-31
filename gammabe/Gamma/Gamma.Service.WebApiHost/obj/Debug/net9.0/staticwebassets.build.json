@@ -1,0 +1,12 @@
+{
+  "Version": 1,
+  "Hash": "7lyAcU0Y2LFmL0Pi+lhOK6Y8tYN6kW6zTF8R9cT/W6E=",
+  "Source": "Gamma.Service.WebApiHost",
+  "BasePath": "_content/Gamma.Service.WebApiHost",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}

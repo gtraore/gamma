@@ -1,0 +1,118 @@
+<!--<div id="main" (psScrollY)="onPsScrollY($event)" class="h-100">
+  <app-progress-spinner [displayProgressSpinner]="loading">
+  </app-progress-spinner>
+
+  <header class="header" [class.over]="showInfoContent">
+    <div class="top-horizontal bg-secondary">
+    </div>
+    <div class="left-vertical-1 bg-secondary">
+    </div>
+    <div [ngClass]="fullDisplay ? 'bottom-horizontal bg-secondary' : 'mini-bottom-horizontal bg-secondary'">
+    </div>
+     <mat-toolbar class="top-toolbar" [class.mat-elevation-z2]="settings.fixedHeader">
+      <div class="flex-row justify-between items-center content-center">
+        <div class="flex-row justify-start items-center content-center" style="width: 40px;">
+          <button mat-icon-button (click)="toogleSideNav()">
+             <mat-icon class="menu-icon" color="primary">menu</mat-icon>
+          </button> 
+        </div>
+        <div class="flex-row justify-center items-center content-center w-100">
+          <div class="flex-row justify-center items-center content-center" style="width: 50%;">
+              <button id="interactionMenu" mat-icon-button class="menu-button" color="secondary" (click)="loadInteractionMenus(true)">
+                <mat-icon class="menu-icon" color="primary">public</mat-icon>
+              </button> 
+          </div>
+          <div class="flex-row justify-center items-center content-center" style="width: 50%;"> 
+              <button id="administrationMenu" mat-icon-button class="menu-button" color="secondary" (click)="loadAdministrationMenus(true)">
+                <mat-icon class="menu-icon" color="primary">handshake</mat-icon>
+              </button>
+          </div>
+<--      <div class="flex-row justify-center items-center content-center" style="width: 33%;">  
+            <button id="shoppingMenu" mat-icon-button class="menu-button" color="secondary" (click)="loadShoppingMenus(true)">
+              <mat-icon class="menu-icon" color="primary">shopping_cart</mat-icon>
+            </button>
+          </div> --
+        </div>
+        <div class="flex-row justify-end items-center content-center" style="width: 40px;"> 
+          <app-user-menu [user]="user"></app-user-menu>
+        </div>
+      </div>
+    </mat-toolbar>
+  </header>
+
+  <mat-drawer-container class="page-wrapper">
+    <mat-drawer #sidenav [mode]="'side'" [ngClass]="fullDisplay ? 'sidenav mat-elevation-z6' : 'mini-sidenav mat-elevation-z6'" autoFocus="false">
+      <div class="left-vertical-2 bg-secondary">
+      </div>
+      <div [ngClass]="fullDisplay ? 'right-vertical bg-secondary' : 'mini-right-vertical bg-secondary'">
+      </div>
+      <app-sidenav [user]="user" [selectedMenu]="selectedMenu" [selectedParent]="selectedParent"></app-sidenav>
+    </mat-drawer> 
+
+    <mat-drawer-content>
+      <router-outlet></router-outlet>
+      <div #backToTop class="flex-row justify-center items-center content-center back-to-top" (click)="scrollToTop()">
+        <mat-icon>arrow_upward</mat-icon>
+      </div>
+    </mat-drawer-content>
+  </mat-drawer-container>
+</div>-->
+<div id="main" (psScrollY)="onPsScrollY($event)" class="h-100">
+  <app-progress-spinner [displayProgressSpinner]="loading">
+  </app-progress-spinner>
+
+  <header >
+    <div >
+    </div>
+    <div >
+    </div>
+    <div >
+    </div>
+     <mat-toolbar>
+      <div class="vertical-container" >
+        <div style="width: 40px;">
+          <button mat-icon-button (click)="toogleSideNav()">
+             <mat-icon class="menu-icon" color="primary">menu</mat-icon>
+          </button> 
+        </div>
+        <div  class="vertical-container" >
+          <div class="vertical-container" style="width: 50%;">
+              <button id="interactionMenu" mat-icon-button class="menu-button" color="secondary" (click)="loadInteractionMenus(true)">
+                <mat-icon class="menu-icon" color="primary">public</mat-icon>
+              </button> 
+          </div>
+          <div class="vertical-container" style="width: 50%;"> 
+              <button id="administrationMenu" mat-icon-button class="menu-button" color="secondary" (click)="loadAdministrationMenus(true)">
+                <mat-icon class="menu-icon" color="primary">handshake</mat-icon>
+              </button>
+          </div>
+<!--      <div class="flex-row justify-center items-center content-center" style="width: 33%;">  
+            <button id="shoppingMenu" mat-icon-button class="menu-button" color="secondary" (click)="loadShoppingMenus(true)">
+              <mat-icon class="menu-icon" color="primary">shopping_cart</mat-icon>
+            </button>
+          </div> -->
+        </div>
+        <div style="width: 40px;"> 
+          <app-user-menu [user]="user"></app-user-menu>
+        </div>
+      </div>
+    </mat-toolbar>
+  </header>
+
+  <mat-drawer-container >
+    <mat-drawer #sidenav [mode]="'side'" autoFocus="false">
+      <div >
+      </div>
+      <div >
+      </div>
+      <app-sidenav [user]="user" [selectedMenu]="selectedMenu" [selectedParent]="selectedParent"></app-sidenav>
+    </mat-drawer> 
+
+    <mat-drawer-content>
+      <router-outlet></router-outlet>
+      <div #backToTop (click)="scrollToTop()">
+        <mat-icon>arrow_upward</mat-icon>
+      </div>
+    </mat-drawer-content>
+  </mat-drawer-container>
+</div>

@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\buildMultiTargeting\Gamma.Service.WebApiHost.props" />
+</Project>

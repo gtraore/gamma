@@ -1,0 +1,276 @@
+<mat-toolbar class="flex-row flex-wrap justify-between items-center content-center px-3 content-toolbar primary-color mat-elevation-z1">
+  <div *ngIf="isCreation" class="toolbar-title">Nouvelle</div>
+  <div *ngIf="!isCreation" class="toolbar-title">{{_model?.name}}</div>
+  <div class="flex-row flex-wrap">
+    <button mat-button class="justify-center items-start content-start" (click)="onCancel()"><mat-icon>cancel</mat-icon> Annuler</button>
+    <button mat-button class="justify-center items-endcontent-end"  color="accent" (click)="submit()"><mat-icon>save</mat-icon> Enregistrer</button>
+  </div>
+</mat-toolbar>
+
+<form *ngIf="_model?.isCommunityAdministrator || isCreation" [formGroup]="form" class="community-top">
+  <div class="flex-row flex-wrap mx-2-neg">
+    <div class="sm:basis-1/2 px-2">
+      <mat-form-field class="w-100">
+        <mat-label>Nom *</mat-label>
+        <input matInput formControlName="name" maxlength="256">
+        <mat-error *ngIf="form.controls['name'].hasError('required') && (form.controls['name'].dirty || form.controls['name'].touched)">Le nom est requis</mat-error>
+        <mat-error *ngIf="form.controls['name'].hasError('minlength')">Le nom doit avoir un minimum de 2 caractères</mat-error>
+        <mat-error *ngIf="form.controls['name'].hasError('maxlength')">Le nom doit avoir un maximum de 256 caractères</mat-error>
+      </mat-form-field>
+    </div>
+    <div class="sm:basis-1/2 px-2">
+      <mat-form-field class="w-100">
+        <textarea  matInput placeholder="Description" formControlName="description" matTextareaAutosize matAutosizeMinRows="2" matAutosizeMaxRows="3" maxlength="1024"></textarea>
+        <mat-error *ngIf="form.controls['description'].hasError('maxlength')">La description doit avoir un maximum de 1024 caractères</mat-error>
+      </mat-form-field>
+    </div>
+    <div class="sm:basis-1/2 px-2">
+      <mat-label>Visibilité</mat-label>
+      <mat-radio-group class="flex-column" formControlName="visibility">
+          <mat-radio-button class="mt-2 mb-3" *ngFor="let item of communityVisibilityList;" [value]="item.value">
+              {{item.name}}
+          </mat-radio-button>
+      </mat-radio-group>
+    </div>
+  </div>
+</form>
+
+<mat-divider *ngIf="_model?.isCommunityAdministrator"></mat-divider>
+<div [ngClass]="_model?.isCommunityAdministrator ? 'flex-row flex-wrap justify-center items-center content-center' : 'flex-row flex-wrap justify-center items-center content-center community-top'">
+    <div class="sm:basis-1/3 flex-column w-100 pt-2 pb-2">
+        <form [formGroup]="createForm" [ngClass]="displayNewPublicationControl ? 'publisher-control-active' : 'publisher-control'">
+            <div class="flex-column">
+                <div class="basis-full">
+                <mat-form-field appearance="outline" class="w-100">
+                    <textarea matInput 
+                    formControlName="newContent"
+                    placeholder="Partagez quelque chose"
+                    (focus)="onNewContentFocus()"
+                    (ngModelChange)="onNewContentChange($event)"
+                    matTextareaAutosize 
+                    matAutosizeMinRows="2"
+                    matAutosizeMaxRows="5"
+                    maxlength="8000">
+                    </textarea>
+                </mat-form-field>
+                </div>
+            </div>
+            
+            <div *ngIf="displayNewPublicationControl" class="flex-row flex-wrap">
+                <div class="flex-column align-top items-center content-center basis-1/3">
+                    <label>Visibilité</label>
+                    <mat-radio-group class="flex-column" formControlName="visibility">
+                        <mat-radio-button class="mt-2 mb-3" *ngFor="let item of publicationVisibilityList;" [value]="item.value">
+                            {{item.name}}
+                        </mat-radio-button>
+                    </mat-radio-group>
+                </div>
+                <div class="flex-column align-top items-center content-center basis-1/3">
+                    <label>Ajouter</label>
+                    <button mat-button color="primary" class="publisher-control-button mb-2">
+                        <mat-icon>photo_camera</mat-icon> Photo
+                    </button>
+                    <button mat-button color="primary" class="publisher-control-button mb-2">
+                        <mat-icon>videocam</mat-icon> Vidéo
+                    </button>
+                </div>
+                <div class="flex-column align-top items-center content-center basis-1/3">
+                    <label>Confirmation</label>
+                    <button mat-button color="primary" class="publisher-control-button mb-2" (click)="onNewPublicationCancel()">
+                        <mat-icon>cancel</mat-icon> Annuler
+                    </button>
+                    <button [disabled]="!canPublish" mat-button color="accent" class="publisher-control-button mb-2" (click)="onNewPublicationPublish()">
+                        <mat-icon>send</mat-icon> Publier
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<div class="flex-row flex-wrap justify-center items-center content-center">
+    <div class="sm:basis-1/3 flex-column">
+        <mat-card *ngFor="let item of pageRows;" class="publicataion-container mb-3">
+            <mat-card-header class="flex-column publisher-content fit-mat-card">
+                <div class="flex-row">  
+                    <div>
+                        <div class="publisher-img">
+                            <a (click)="openPerson(item.personId)"><img src="assets/img/users/default-user.jpg" class="transition mb-2"> </a>
+                        </div>
+                    </div>       
+                    <div class="publisher-details"> 
+                        <div class="flex-row justify-between items-center content-center">
+                            <a style="width: 100%;" (click)="openPerson(item.personId)"><h4 class="publisher-name px-2">{{ item.userName }}</h4></a>
+                        </div>     
+                        <div class="flex-row justify-between items-center content-center">
+                            <a (click)="switchFormat('publisher-info-'+item.id)"><div [id]="'publisher-info-'+item.id" color="primary" class="meta-info px-2">{{ toDisplayFormat(item.creationTime) }}</div></a>
+                        </div>                  
+                    </div>
+                </div>
+            </mat-card-header>
+            <mat-card-content>
+                <span [id]="'publication-content-'+item.id" [innerHTML]="toDisplayContent(item.content, 'publication-content-'+item.id)">
+                </span>
+            </mat-card-content>
+            <mat-card *ngIf="item.isSharedPublication" class="publicataion-container mb-3">
+                <mat-card-header class="flex-column publisher-content fit-mat-card">
+                    <div class="flex-row">  
+                        <div>
+                            <div class="publisher-img">
+                                <a (click)="openPerson(item.sharedPersonId)"><img src="assets/img/users/default-user.jpg" class="transition mb-2"> </a> 
+                            </div>
+                        </div>       
+                        <div class="publisher-details"> 
+                            <div class="flex-row justify-between items-center content-center">
+                                <a style="width: 100%;" (click)="openPerson(item.sharedPersonId)"><h4 class="publisher-name px-2">{{ item.sharedUserName }}</h4></a>
+                            </div>
+                            <div class="flex-row justify-between items-center content-center">
+                                <a (click)="switchFormat('shared-publisher-info-'+item.id)"><div [id]="'shared-publisher-info-'+item.id" color="primary" class="meta-info px-2">{{ toDisplayFormat(item.sharedCreationTime) }}</div></a>
+                            </div>
+                        </div>
+                    </div>
+                </mat-card-header>
+                <mat-card-content>
+                    <span [id]="'publication-shared-content-'+item.id" [innerHTML]="toDisplaySharedContent(item.sharedContent, 'publication-shared-content-'+item.id)">
+                    </span>
+                </mat-card-content>
+
+                <img mat-card-image src="assets/img/app/5.jpg" alt="5" class="mb-0">
+
+            </mat-card>
+            <img *ngIf="!item.isSharedPublication" mat-card-image src="assets/img/app/5.jpg" alt="5" class="mb-0">
+            <mat-card-content class="justify-start secondary-text-color mb-0 w-100">
+                <div *ngIf="item.totalReactions > 0 && item.totalComments == 0 && item.totalShares == 0" class="w-100">
+                    <div *ngIf="item.totalReactions == 1" class="flex-column align-top items-start content-start basis-full">
+                        {{ item.totalReactions }} réaction
+                    </div>
+                    <div *ngIf="item.totalReactions > 1" class="flex-column align-top items-start content-start basis-full">
+                        {{ item.totalReactions }} réactions
+                    </div>
+                </div>
+                <div *ngIf="item.totalReactions == 0 && item.totalComments > 0 && item.totalShares == 0" class="w-100">
+                    <div *ngIf="item.totalComments == 1" class="flex-column align-top items-start content-start basis-full">
+                        {{ item.totalComments }} commentaire
+                    </div>
+                    <div *ngIf="item.totalComments > 1" class="flex-column align-top items-start content-start basis-full">
+                        {{ item.totalComments }} commentaires
+                    </div>
+                </div>
+                <div *ngIf="item.totalReactions == 0 && item.totalComments == 0 && item.totalShares > 0" class="w-100">
+                    <div *ngIf="item.totalShares == 1" class="flex-column align-top items-start content-start basis-full">
+                        {{ item.totalShares }} partage
+                    </div>
+                    <div *ngIf="item.totalShares > 1" class="flex-column align-top items-start content-start basis-full">
+                        {{ item.totalShares }} partages
+                    </div>
+                </div>
+                <div *ngIf="item.totalReactions > 0 && item.totalComments > 0 && item.totalShares == 0" class="w-100">
+                    <div class="flex-row align-top items-start content-start basis-full">
+						<span *ngIf="item.totalReactions == 1">
+							{{ item.totalReactions }} réaction &#8226;&nbsp;
+						</span>
+						<span *ngIf="item.totalReactions > 1">
+							{{ item.totalReactions }} réactions &#8226;&nbsp;
+						</span>
+						<span *ngIf="item.totalComments == 1">
+							{{ item.totalComments }} commentaire
+						</span>
+						<span *ngIf="item.totalComments > 1">
+							{{ item.totalComments }} commentaires
+						</span>
+                    </div>
+                </div>
+                <div *ngIf="item.totalReactions > 0 && item.totalComments == 0 && item.totalShares > 0" class="w-100">
+                    <div class="flex-row align-top items-start content-start basis-full">
+						<span *ngIf="item.totalReactions == 1">
+							{{ item.totalReactions }} réaction &#8226;&nbsp;
+						</span>
+						<span *ngIf="item.totalReactions > 1">
+							{{ item.totalReactions }} réactions &#8226;&nbsp;
+						</span>
+						<span *ngIf="item.totalShares == 1">
+							{{ item.totalShares }} partage
+						</span>
+						<span *ngIf="item.totalShares > 1">
+							{{ item.totalShares }} partages
+						</span>
+                    </div>
+                </div>
+                <div *ngIf="item.totalReactions == 0 && item.totalComments > 0 && item.totalShares > 0" class="w-100">
+                    <div class="flex-column align-top items-center content-center basis-full">
+						<span *ngIf="item.totalComments == 1">
+							{{ item.totalComments }} commentaire &#8226;&nbsp;
+						</span>
+						<span *ngIf="item.totalComments > 1">
+							{{ item.totalComments }} commentaires &#8226;&nbsp;
+						</span>
+						<span *ngIf="item.totalShares == 1">
+							{{ item.totalShares }} partage
+						</span>
+						<span *ngIf="item.totalShares > 1">
+							{{ item.totalShares }} partages
+						</span>
+                    </div>
+                </div>
+                <div *ngIf="item.totalReactions > 0 && item.totalComments > 0 && item.totalShares > 0" class="w-100">
+                    <div class="flex-row align-top items-start content-start basis-full">
+						<span *ngIf="item.totalReactions == 1">
+							{{ item.totalReactions }} réaction &#8226;&nbsp;
+						</span>
+						<span *ngIf="item.totalReactions > 1">
+							{{ item.totalReactions }} réactions &#8226;&nbsp;
+						</span>
+						<span *ngIf="item.totalComments == 1">
+							{{ item.totalComments }} commentaire &#8226;&nbsp;
+						</span>
+						<span *ngIf="item.totalComments > 1">
+							{{ item.totalComments }} commentaires &#8226;&nbsp;
+						</span>
+						<span *ngIf="item.totalShares == 1">
+							{{ item.totalShares }} partage
+						</span>
+						<span *ngIf="item.totalShares > 1">
+							{{ item.totalShares }} partages
+						</span>
+                    </div>
+                </div>
+            </mat-card-content>
+            <mat-divider></mat-divider>
+            <mat-card-actions class="justify-start primary-color mb-0">
+                <div class="flex-column align-top items-start content-start basis-1/3">
+                    <button mat-button [id]="'reaction-button-'+item.id" [matMenuTriggerFor]="reactionMenu" #reactionMenuTrigger="matMenuTrigger" [ngClass]="item.userReacted? 'justify-center items-start content-start reaction-button active' : 'justify-center items-start content-start reaction-button'"><mat-icon>thumb_up</mat-icon> Réagir</button>
+                    <mat-menu #reactionMenu="matMenu" xPosition="after" yPosition="above">
+                        <span class="flex-row" (mouseleave)="reactionMenuTrigger.closeMenu()">
+                            <button mat-menu-item (click)="onPublicationReaction('like', item.id)" [ngClass]="(item.userReactionType == likeReaction)? 'justify-center items-center content-center bg-secondary' : 'justify-center items-center content-center'">
+                                <span [class]="'icon-like'"></span>
+                            </button>
+                            <button mat-menu-item (click)="onPublicationReaction('love', item.id)" [ngClass]="(item.userReactionType == loveReaction)? 'justify-center items-center content-center bg-secondary' : 'justify-center items-center content-center'">
+                                <span [class]="'icon-love'"></span>
+                            </button>
+                            <button mat-menu-item (click)="onPublicationReaction('haha', item.id)" [ngClass]="(item.userReactionType == hahaReaction)? 'justify-center items-center content-center bg-secondary' : 'justify-center items-center content-center'">
+                                <span [class]="'icon-haha'"></span>
+                            </button>
+                            <button mat-menu-item (click)="onPublicationReaction('care', item.id)" [ngClass]="(item.userReactionType == careReaction)? 'justify-center items-center content-center bg-secondary' : 'justify-center items-center content-center'">
+                                <span [class]="'icon-care'"></span>
+                            </button>
+                            <button mat-menu-item (click)="onPublicationReaction('wow', item.id)" [ngClass]="(item.userReactionType == wowReaction)? 'justify-center items-center content-center bg-secondary' : 'justify-center items-center content-center'">
+                                <span [class]="'icon-wow'"></span>
+                            </button>
+                            <button mat-menu-item (click)="onPublicationReaction('sad', item.id)" [ngClass]="(item.userReactionType == sadReaction)? 'justify-center items-center content-center bg-secondary' : 'justify-center items-center content-center'">
+                                <span [class]="'icon-sad'"></span>
+                            </button>
+                            <button mat-menu-item (click)="onPublicationReaction('angry', item.id)" [ngClass]="(item.userReactionType == angryReaction)? 'justify-center items-center content-center bg-secondary' : 'justify-center items-center content-center'">
+                                <span [class]="'icon-angry'"></span>
+                            </button>
+                        </span>
+                    </mat-menu>
+                </div>
+                <div class="flex-column align-top items-center content-center basis-1/3">
+                    <button mat-button [id]="'comment-button-'+item.id" (click)="viewPublication(item)" [ngClass]="item.userCommented? 'justify-center items-start content-start comment-button active' : 'justify-center items-start content-start comment-button'"><mat-icon>comment</mat-icon> Commenter</button>
+                </div>
+                <div class="flex-column align-top items-end content-end basis-1/3">
+                    <button mat-button [id]="'share-button-'+item.id" (click)="onPublicationShare(item.id)" [ngClass]="item.userShared? 'justify-center items-start content-start share-button active' : 'justify-center items-start content-start share-button'"><mat-icon>send</mat-icon> Partager</button>
+                </div>
+            </mat-card-actions>
+        </mat-card>
+    </div>        
+</div>

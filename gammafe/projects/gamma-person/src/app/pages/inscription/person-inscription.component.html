@@ -1,0 +1,96 @@
+<div id="main" class="h-100">
+  <app-progress-spinner [displayProgressSpinner]="loading">
+  </app-progress-spinner>
+
+  <form [formGroup]="form">
+    <div class="flex-column">
+      <div class="flex-row flex-wrap px-2">
+        
+        <div class="basis-full px-2">                
+          <div class="mat-radio-group-container" >
+            <mat-radio-group formControlName="civility" class="w-100">
+              <label>Civilité *</label>
+              <mat-radio-button [value]="'mr'">M.</mat-radio-button>
+              <mat-radio-button [value]="'mme'">Mme</mat-radio-button>
+            </mat-radio-group>
+            <mat-error style="font-size: 75%" *ngIf="form.controls['civility'].hasError('required') 
+            && (form.controls['civility'].dirty || form.controls['civility'].touched)">La civilité est requise</mat-error>
+          </div>
+        </div>
+
+        <div class="basis-full px-2">
+          <mat-form-field class="w-100">
+            <mat-icon matPrefix class="mat-icon-sm secondary-text-color">person_outline</mat-icon>
+            <input matInput placeholder="Nom *" formControlName="name" maxlength="256">
+            <mat-error *ngIf="form.controls['name'].hasError('required')">Le nom est requis</mat-error>
+            <mat-error *ngIf="form.controls['name'].hasError('minlength')">Le nom doit avoir un minimum de 2 caractères</mat-error>
+            <mat-error *ngIf="form.controls['name'].hasError('maxlength')">Le nom doit avoir un maximum de 256 caractères</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="basis-full px-2">
+          <mat-form-field class="w-100">
+            <mat-icon matPrefix class="mat-icon-sm secondary-text-color">person_outline</mat-icon>
+            <input matInput placeholder="Prénom *" formControlName="firstName" maxlength="256">
+            <mat-error *ngIf="form.controls['firstName'].hasError('required')">Le prénom est requis</mat-error>
+            <mat-error *ngIf="form.controls['firstName'].hasError('minlength')">Le prénom doit avoir un minimum de 2 caractères</mat-error>
+            <mat-error *ngIf="form.controls['firstName'].hasError('maxlength')">Le prénom doit avoir un maximum de 256 caractères</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="basis-full px-2">
+          <mat-form-field class="w-100">
+            <input matInput [matDatepicker]="birthDate" formControlName="birthDate" placeholder="Date de naissance *">
+            <mat-datepicker-toggle matSuffix [for]="birthDate">
+              <!-- <svg-icon [key]="'calendar'" matDatepickerToggleIcon fontSize="18px" class="mb-2"></svg-icon> -->
+            </mat-datepicker-toggle>
+            <mat-datepicker #birthDate disabled="false"></mat-datepicker>
+            <mat-error *ngIf="form.controls['birthDate'].hasError('required')">La date de naissance est requise</mat-error>
+          </mat-form-field>
+        </div>
+        
+        <div class="basis-full px-2">
+          <mat-form-field class="w-100">
+            <mat-icon matPrefix class="mat-icon-sm secondary-text-color">mail_outline</mat-icon>
+            <input matInput placeholder="Email *" formControlName="email" maxlength="256">
+            <mat-error *ngIf="form.controls['email'].hasError('required')">L'email est requis</mat-error>
+            <mat-error *ngIf="form.controls['email'].hasError('invalidEmail')">Le format de l'email est invalide</mat-error>
+            <mat-error *ngIf="form.controls['email'].hasError('maxlength')">L'email doit avoir un maximum de 256 caractères</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="basis-full px-2">
+          <mat-form-field class="w-100">
+            <mat-icon matPrefix class="mat-icon-sm secondary-text-color">password</mat-icon>
+            <input matInput placeholder="Mot de passe *" formControlName="password" type="password" maxlength="32">
+            <mat-error *ngIf="form.controls['password'].hasError('required')">Le mot de passe est requis</mat-error>
+            <mat-error *ngIf="form.controls['password'].hasError('maxlength')">Le mot de passe doit avoir un maximum de 32 caractères</mat-error>
+            <mat-error *ngIf="form.controls['password'].hasError('invalidPassword')">Le mot de passe doit avoir un minimum de 8 caractères et être composé de chiffres et de lettres dont une en majuscule et une en minuscule</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="basis-full px-2">
+          <mat-form-field class="w-100">
+            <mat-icon matPrefix class="mat-icon-sm secondary-text-color">password</mat-icon>
+            <input matInput placeholder="Confirmation *" formControlName="confirmPassword" type="password" maxlength="32">
+            <mat-error *ngIf="form.controls['confirmPassword'].hasError('required')">La confirmation du mot de passe est requise</mat-error>
+            <mat-error *ngIf="form.controls['confirmPassword'].hasError('mustEqual')">La confirmation du mot de passe est incorrecte</mat-error>
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div class="flex-row justify-between items-center content-center px-3 my-4">
+        <a routerLink="/login">
+          <span>Retour à la page de connexion</span>
+        </a>
+    
+        <button mat-raised-button type="button" (click)="onSubmit()" color="primary" [disabled]="loading">
+          <mat-icon *ngIf="loading">
+            <mat-spinner diameter="20"></mat-spinner>
+          </mat-icon>
+          <span>S'inscrire</span>
+        </button>
+      </div>
+    </div>
+  </form>
+</div>

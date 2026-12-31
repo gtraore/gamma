@@ -1,0 +1,39 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <!-- <div class="flex-column justify-start items-end content-end"> -->
+  <div class="flex-column justify-start items-end content-end">
+    <div class="w-10">
+      <mat-error *ngIf="error">{{error}}</mat-error>
+    </div>
+
+    <ng-container *ngTemplateOutlet="sectionTemplate">
+      <div></div>
+    </ng-container>
+
+    <mat-form-field class="w-100 mb-3">
+      <mat-icon matPrefix class="mat-icon-sm secondary-text-color">person_outline</mat-icon>
+      <input matInput [placeholder]="userNameLabel" formControlName="identifier" maxlength="256">
+      <mat-error *ngIf="form.controls['identifier'].hasError('required')">L'email est requis</mat-error>
+      <mat-error *ngIf="form.controls['identifier'].hasError('minlength')">L'email doit avoir un minimum de 3 caractères</mat-error>
+      <mat-error *ngIf="form.controls['identifier'].hasError('maxlength')">L'email doit avoir un maximum de 256 caractères</mat-error>
+    </mat-form-field>
+
+    <mat-form-field class="w-100 mb-3">
+      <mat-icon matPrefix class="mat-icon-sm secondary-text-color">password</mat-icon>
+      <input matInput placeholder="Mot de passe" formControlName="password" type="password" maxlength="32">
+      <mat-error *ngIf="form.controls['password'].hasError('required')">Le mot de passe est requis</mat-error>
+      <mat-error *ngIf="form.controls['password'].hasError('minlength')">Le mot de passe doit avoir un minimum de 8 caractères</mat-error>
+      <mat-error *ngIf="form.controls['password'].hasError('maxlength')">Le mot de passe doit avoir un maximum de 32 caractères</mat-error>
+    </mat-form-field>
+
+    <a routerLink="/retrieve-password" class="w-100 mb-4 text-center">
+      Récupérer le mot de passe
+    </a>
+
+    <button mat-raised-button color="primary" class="w-100 mb-4 text-center" type="submit" [disabled]="loading">
+      <mat-icon *ngIf="loading">
+        <mat-spinner diameter="20"></mat-spinner>
+      </mat-icon>
+      <span>Connexion</span>
+    </button>
+  </div>
+</form>

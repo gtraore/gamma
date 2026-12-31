@@ -1,0 +1,41 @@
+<div mat-dialog-title>Partage de publication</div>
+<form [formGroup]="form" class="mat-dialog-body">  
+  <mat-dialog-content>
+    <div class="flex-column">
+      <div class="basis-full">
+        <mat-form-field appearance="outline" class="w-100">
+            <textarea matInput 
+            formControlName="shareContent"
+            matTextareaAutosize 
+            matAutosizeMinRows="2"
+            matAutosizeMaxRows="3">
+            </textarea>
+        </mat-form-field>
+      </div>
+    </div>
+    
+    <div class="flex-row flex-wrap">
+        <div class="flex-column align-top items-center content-center basis-1/2">
+            <label>Visibilité</label>
+            <mat-radio-group class="flex-column" formControlName="visibility">
+                <mat-radio-button class="mt-2 mb-3" *ngFor="let item of visibilityList;" [value]="item.value">
+                    {{item.name}}
+                </mat-radio-button>
+            </mat-radio-group>
+        </div>
+        <div class="flex-column align-top items-center content-center basis-1/2">
+            <label>Confirmation</label>
+            <button mat-button color="primary" class="mb-2" (click)="onClose()">
+                <mat-icon>cancel</mat-icon> Annuler
+            </button>
+            <button mat-button color="accent" class="mb-2" (click)="onConfirm()">
+                <mat-icon>send</mat-icon> Partager
+            </button>
+        </div>
+    </div>
+  </mat-dialog-content>
+</form>
+
+<button mat-icon-button class="mat-dialog-close-btn" (click)="onClose()">
+  <mat-icon>close</mat-icon>
+</button>

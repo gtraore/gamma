@@ -1,0 +1,62 @@
+<form [formGroup]="form">
+  <mat-toolbar class="flex-row flex-wrap justify-between items-center content-center px-3 content-toolbar">
+    <div class="flex-row">
+      <button mat-button (click)="goBack()">
+        <!-- <svg-icon [key]="'back'" class="mr-2"></svg-icon> -->
+        Retour
+      </button>
+    </div>
+
+    <div class="flex-row">
+      <button mat-button type="button" preventDoubleClick (throttledClick)="onSubmit()">
+        <!-- <svg-icon [key]="'save'" class="mr-2"></svg-icon> -->
+        Enregistrer
+      </button>
+    </div>
+  </mat-toolbar>
+
+  <mat-card class="m-3 p-2">
+    <mat-card-content>
+      <div class="flex-column gt-xs:flex-row gt-xs:flex-wrap pt-2">
+
+        <div class="sm:basis-1/2 px-2">
+          <mat-form-field class="w-100">
+            <mat-icon matPrefix class="mat-icon-sm secondary-text-color">person_outline</mat-icon>
+            <input matInput placeholder="Prénom *" formControlName="firstName" autofocus="true">
+            <mat-error *ngIf="form.controls['firstName'].hasError('required')">Le prénom est requis</mat-error>
+            <mat-error *ngIf="form.controls['firstName'].hasError('minlength')">Le prénom doit avoir un minimum de 2 caractères</mat-error>
+          </mat-form-field>
+        </div>
+        
+        <div class="sm:basis-1/2 px-2">
+          <mat-form-field class="w-100">
+            <mat-icon matPrefix class="mat-icon-sm secondary-text-color">person_outline</mat-icon>
+            <input matInput placeholder="Nom *" formControlName="name">
+            <mat-error *ngIf="form.controls['name'].hasError('required')">Le nom est requis</mat-error>
+            <mat-error *ngIf="form.controls['name'].hasError('minlength')">Le nom doit avoir un minimum de 2 caractères</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="sm:basis-1/2 px-2">
+          <mat-form-field class="w-100">
+            <mat-icon matPrefix class="mat-icon-sm secondary-text-color">mail_outline</mat-icon>
+            <input matInput placeholder="Email *" formControlName="email">
+            <mat-error *ngIf="form.controls['email'].hasError('required')">L'email est requis</mat-error>
+            <mat-error *ngIf="form.controls['email'].hasError('invalidEmail')">Le format de l'email est invalide</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="sm:basis-1/2 px-2">
+          <mat-form-field class="w-100">
+            <mat-select placeholder="Accès *" formControlName="access">
+              <mat-option *ngFor="let access of accessList" [value]="access.value">
+                {{access.name}}
+              </mat-option>
+            </mat-select>
+            <mat-error *ngIf="form.controls['access'].hasError('required')">L'accès est requis</mat-error>
+          </mat-form-field>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</form>

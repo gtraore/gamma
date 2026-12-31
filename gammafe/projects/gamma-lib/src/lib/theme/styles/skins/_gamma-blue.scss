@@ -1,0 +1,4 @@
+$gamma-primary: mat.define-palette(mat.$gray-palette, 700, 100, 800);
+$gamma-secondary: mat.define-palette(mat.$gray-palette, 300, 50, 400);
+$gamma-accent: mat.define-palette(mat.$light-blue-palette, 700, 100, 800);
+$gamma-warn: mat.define-palette(mat.$red-palette, 500, 100, 800);

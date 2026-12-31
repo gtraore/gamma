@@ -1,0 +1,46 @@
+<app-content-header
+  [customIcon]="'icon-clients'"
+  [title]="'Personne'"
+  [hideBreadcrumb]="false"
+  [hasBgImage]="true"
+  [class]="'pb-4'"
+></app-content-header>
+
+<mat-toolbar class="flex-row flex-wrap justify-between items-center content-center px-3 content-toolbar">
+  <div>
+    <button mat-button (click)="goBack()">
+      <i class="icon-back mr-2"></i>Retour
+    </button>
+  </div>
+  <div>
+    <button mat-button (click)="saveProfile()" *ngIf="currentTab === 0">
+      <mat-icon>save</mat-icon>
+      Enregistrer
+    </button>
+  </div>
+</mat-toolbar>
+
+<div class="p-3 m-3" style="border: 3px solid #AFAFAF">
+  <div class="w-100 text-center mb-4">
+    <div class="headline color-cyan-dark mx-5 text-bold" style="border-bottom: 2px solid #14294A;">
+      {{ personDetail?.firstName }} {{ personDetail?.name }}
+    </div>
+  </div>
+
+  <mat-tab-group class="custom green-dark" [disableRipple]="true" (selectedTabChange)="onTabChange($event)">
+    <mat-tab label="Profil">
+    </mat-tab>
+  </mat-tab-group>
+
+  <div [class.hide]="currentTab !== 0">
+    <app-person-profile
+      #profileComponent
+      [personDetail]="personDetail"
+    >
+    </app-person-profile>
+  </div>
+
+  <div [class.hide]="currentTab !== 1">
+    
+  </div>
+</div>

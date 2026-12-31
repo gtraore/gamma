@@ -1,0 +1,606 @@
+{
+  "format": 1,
+  "restore": {
+    "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Business.Tests\\Gamma.Business.Tests.csproj": {}
+  },
+  "projects": {
+    "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Business.Contracts\\Gamma.Business.Contracts.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Business.Contracts\\Gamma.Business.Contracts.csproj",
+        "projectName": "Gamma.Business.Contracts",
+        "projectPath": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Business.Contracts\\Gamma.Business.Contracts.csproj",
+        "packagesPath": "C:\\Users\\tgaou\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Business.Contracts\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages",
+          "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\tgaou\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Business.Models\\Gamma.Business.Models.csproj": {
+                "projectPath": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Business.Models\\Gamma.Business.Models.csproj"
+              },
+              "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Data.Entities\\Gamma.Data.Entities.csproj": {
+                "projectPath": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Data.Entities\\Gamma.Data.Entities.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.100"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.101/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Business.Models\\Gamma.Business.Models.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Business.Models\\Gamma.Business.Models.csproj",
+        "projectName": "Gamma.Business.Models",
+        "projectPath": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Business.Models\\Gamma.Business.Models.csproj",
+        "packagesPath": "C:\\Users\\tgaou\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Business.Models\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages",
+          "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\tgaou\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Data.Entities\\Gamma.Data.Entities.csproj": {
+                "projectPath": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Data.Entities\\Gamma.Data.Entities.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.100"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "dependencies": {
+            "Newtonsoft.Json": {
+              "target": "Package",
+              "version": "[13.0.4, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.101/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Business.Tests\\Gamma.Business.Tests.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Business.Tests\\Gamma.Business.Tests.csproj",
+        "projectName": "Gamma.Business.Tests",
+        "projectPath": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Business.Tests\\Gamma.Business.Tests.csproj",
+        "packagesPath": "C:\\Users\\tgaou\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Business.Tests\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages",
+          "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\tgaou\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Business\\Gamma.Business.csproj": {
+                "projectPath": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Business\\Gamma.Business.csproj"
+              },
+              "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Data\\Gamma.Data.csproj": {
+                "projectPath": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Data\\Gamma.Data.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.100"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "dependencies": {
+            "Microsoft.Extensions.Configuration.Json": {
+              "target": "Package",
+              "version": "[9.0.13, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.101/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Business\\Gamma.Business.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Business\\Gamma.Business.csproj",
+        "projectName": "Gamma.Business",
+        "projectPath": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Business\\Gamma.Business.csproj",
+        "packagesPath": "C:\\Users\\tgaou\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Business\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages",
+          "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\tgaou\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Business.Contracts\\Gamma.Business.Contracts.csproj": {
+                "projectPath": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Business.Contracts\\Gamma.Business.Contracts.csproj"
+              },
+              "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Data.Contracts\\Gamma.Data.Contracts.csproj": {
+                "projectPath": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Data.Contracts\\Gamma.Data.Contracts.csproj"
+              },
+              "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Data.Entities\\Gamma.Data.Entities.csproj": {
+                "projectPath": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Data.Entities\\Gamma.Data.Entities.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.100"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "dependencies": {
+            "Microsoft.AspNetCore.Http": {
+              "target": "Package",
+              "version": "[2.3.9, )"
+            },
+            "Microsoft.Extensions.Configuration": {
+              "target": "Package",
+              "version": "[9.0.13, )"
+            },
+            "Microsoft.Extensions.DependencyInjection.Abstractions": {
+              "target": "Package",
+              "version": "[9.0.13, )"
+            },
+            "Microsoft.IdentityModel.Tokens": {
+              "target": "Package",
+              "version": "[8.16.0, )"
+            },
+            "Polly": {
+              "target": "Package",
+              "version": "[8.6.5, )"
+            },
+            "QRCoder": {
+              "target": "Package",
+              "version": "[1.7.0, )"
+            },
+            "Select.HtmlToPdf.NetCore": {
+              "target": "Package",
+              "version": "[25.2.0, )"
+            },
+            "Stripe.net": {
+              "target": "Package",
+              "version": "[50.3.0, )"
+            },
+            "System.IdentityModel.Tokens.Jwt": {
+              "target": "Package",
+              "version": "[8.16.0, )"
+            },
+            "System.Security.Cryptography.Csp": {
+              "target": "Package",
+              "version": "[4.3.0, )"
+            },
+            "log4net": {
+              "target": "Package",
+              "version": "[3.3.0, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.101/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Data.Contracts\\Gamma.Data.Contracts.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Data.Contracts\\Gamma.Data.Contracts.csproj",
+        "projectName": "Gamma.Data.Contracts",
+        "projectPath": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Data.Contracts\\Gamma.Data.Contracts.csproj",
+        "packagesPath": "C:\\Users\\tgaou\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Data.Contracts\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages",
+          "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\tgaou\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Data.Entities\\Gamma.Data.Entities.csproj": {
+                "projectPath": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Data.Entities\\Gamma.Data.Entities.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.100"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.101/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Data.Entities\\Gamma.Data.Entities.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Data.Entities\\Gamma.Data.Entities.csproj",
+        "projectName": "Gamma.Data.Entities",
+        "projectPath": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Data.Entities\\Gamma.Data.Entities.csproj",
+        "packagesPath": "C:\\Users\\tgaou\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Data.Entities\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages",
+          "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\tgaou\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.100"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "dependencies": {
+            "EntityFrameworkCore.DataEncryption": {
+              "target": "Package",
+              "version": "[8.0.0, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.101/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Data\\Gamma.Data.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Data\\Gamma.Data.csproj",
+        "projectName": "Gamma.Data",
+        "projectPath": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Data\\Gamma.Data.csproj",
+        "packagesPath": "C:\\Users\\tgaou\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Data\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages",
+          "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\tgaou\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Data.Contracts\\Gamma.Data.Contracts.csproj": {
+                "projectPath": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Data.Contracts\\Gamma.Data.Contracts.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.100"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "dependencies": {
+            "Microsoft.AspNetCore.Http.Abstractions": {
+              "target": "Package",
+              "version": "[2.3.9, )"
+            },
+            "Microsoft.EntityFrameworkCore": {
+              "target": "Package",
+              "version": "[9.0.13, )"
+            },
+            "Microsoft.EntityFrameworkCore.SqlServer": {
+              "target": "Package",
+              "version": "[9.0.13, )"
+            },
+            "Microsoft.EntityFrameworkCore.Tools": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[9.0.13, )"
+            },
+            "Microsoft.Extensions.Configuration": {
+              "target": "Package",
+              "version": "[9.0.13, )"
+            },
+            "Microsoft.Identity.Client": {
+              "target": "Package",
+              "version": "[4.82.1, )"
+            },
+            "Newtonsoft.Json": {
+              "target": "Package",
+              "version": "[13.0.4, )"
+            },
+            "log4net": {
+              "target": "Package",
+              "version": "[3.3.0, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.101/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

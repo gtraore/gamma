@@ -1,0 +1,53 @@
+<mat-toolbar class="flex-row flex-wrap justify-between items-center content-center px-3 content-toolbar primary-color mat-elevation-z1">
+  <div>
+    <form [formGroup]="searchForm">
+        <div class="basis-full px-2">
+            <mat-form-field class="w-100">
+                <mat-icon matPrefix class="mat-icon-sm mb-1 mr-1 secondary-text-color">search</mat-icon>
+                <input matInput placeholder="Rechercher" formControlName="keywords">
+            </mat-form-field>
+        </div>
+    </form>
+  </div>
+  <div>
+    <button mat-button class="justify-center items-start content-start" (click)="create()"><mat-icon>add</mat-icon> Message</button>
+  </div>
+</mat-toolbar>
+
+<nav mat-tab-nav-bar class="message-start mat-tab-group">
+	<a *ngFor="let nav of navs"
+	  mat-tab-link 
+	  class="mat-tab-label"
+	  [disableRipple]="true"
+	  [routerLink]="nav.routerLink" 
+	  routerLinkActive="mat-tab-label-active" 
+	  #rla="routerLinkActive" [active]="rla.isActive">
+	  {{ nav.label }}
+	</a>
+</nav>
+
+<div class="flex-row flex-wrap message-page pt-3">
+  <div class="basis-full p-0 message conversation-list">
+    <ng-scrollbar>
+      <mat-drawer-container id="message-container" class="message-container">
+        <mat-drawer-content class="message-content-drawer">
+          <mat-nav-list #messageList class="p-0">
+            <mat-list-item class="message-item" *ngFor="let item of pageRows;" (click)="open(item)">
+                <img matListAvatar [src]="'assets/img/users/default-user.jpg'">
+                <h6 matLine>{{ item.conversationTitle }}</h6>
+                <p matLine class="flex-row justify-normal items-center content-center secondary-text-color">
+                    <span [ngSwitch]="'Online'">
+                        <mat-icon *ngSwitchCase="'Online'" class="message-status-icon">check_circle</mat-icon>
+                        <mat-icon *ngSwitchCase="'Offline'" class="message-status-icon">highlight_off</mat-icon>
+                        <mat-icon *ngSwitchCase="'Away'" class="message-status-icon">schedule</mat-icon>
+                        <mat-icon *ngSwitchCase="'Do not disturb'" class="message-status-icon">not_interested</mat-icon>
+                    </span>
+                    <span class="author-status">{{ item.lastSenderUserName }} : {{ item.lastContent }}</span>
+                </p>
+            </mat-list-item>
+          </mat-nav-list>
+        </mat-drawer-content>
+      </mat-drawer-container>
+    </ng-scrollbar>
+  </div>
+</div>

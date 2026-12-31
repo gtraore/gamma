@@ -1,0 +1,199 @@
+<app-content-header
+  [customIcon]="'icon-clients'"
+  [title]="'Plat'"
+  [hideBreadcrumb]="false"
+  [hasBgImage]="true"
+  [class]="'pb-4'"
+></app-content-header>
+
+<mat-toolbar class="flex-row flex-wrap justify-between items-center content-center px-3 content-toolbar">
+  <div>
+    <button mat-button (click)="goBack()">
+      <i class="icon-back mr-2"></i>Retour
+    </button>
+  </div>
+  <div>
+    <button mat-button (click)="submit()">
+      <mat-icon>save</mat-icon>
+      Enregistrer
+    </button>
+  </div>
+</mat-toolbar>
+
+<form [formGroup]="form" class="flex-column p-3">
+  <ng-container *ngIf="!isCreation">
+    <div *ngIf="hasPhoto" class="justify-center items-center content-center p-3"> 
+          <img src="{{dishDetail?.photoPath}}" alt="image" (click)="openFile()" height="100px">
+          <input type="file" name="file" style="display:none" id="photoSelector"
+                (change)="onFileUpload($event)" accept=".jpg,.jpeg,.png,.gif,.bmp"
+                placeholder="Téléverser une photo">
+    </div>
+    <div class="sm:basis-1/2 px-2">
+        <mat-slide-toggle formControlName="isActive" class="my-3" labelPosition="after">
+          {{form.controls['isActive'].value ? 'Actif' : 'Inactif'}}
+        </mat-slide-toggle>
+    </div>
+
+    <div class="sm:basis-1/2"></div>
+  </ng-container>
+
+  <mat-accordion multi="true">
+    <mat-expansion-panel expanded="true">
+      <mat-expansion-panel-header>
+        <mat-panel-title>  
+          Information
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+      <div class="flex-column gt-xs:flex-row gt-xs:flex-wrap">
+        <div class="sm:basis-1/2 px-2">
+          <autocomplete placeholder="Fournisseur" [values]="providers" required="true"
+                idField="id" valueField="name" formControlName="providerId">
+          </autocomplete>
+        </div>
+
+        <div class="sm:basis-1/2 px-2">
+              <autocomplete placeholder="Catégorie" [values]="dishCategories" required="true"
+                    idField="id" valueField="name" formControlName="dishCategoryId">
+              </autocomplete>
+        </div>
+
+        <div class="sm:basis-1/3 px-2">
+          <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Nom *</mat-label>
+              <input matInput formControlName="name">
+              
+              <mat-error *ngIf="form.controls['name'].hasError('required')">
+                Le nom est requis
+              </mat-error>
+
+              <mat-icon matSuffix class="mat-error" *ngIf="form.controls['name'].invalid && (form.controls['name'].dirty || form.controls['name'].touched)">
+                error_outline
+              </mat-icon>
+          </mat-form-field>
+        </div>
+
+        <div class="sm:basis-2/3 px-2">
+          <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Description</mat-label>
+              <input matInput formControlName="description">
+          </mat-form-field>
+        </div>
+
+        <div class="sm:basis-1/2 px-2">
+          <mat-form-field class="w-100" appearance="outline">
+              <mat-label>Prix *</mat-label>
+              <input matInput formControlName="price">
+              <mat-error *ngIf="form.controls['price'].hasError('required') && (form.controls['price'].dirty || form.controls['price'].touched)">
+                * Ce champ est obligatoire
+              </mat-error>
+              
+              <mat-error *ngIf="form.controls['price'].hasError('invalidAmount') && (form.controls['price'].dirty || form.controls['price'].touched)">
+                Le prix n'a pas le bon format
+              </mat-error>
+
+              <mat-icon matSuffix class="mat-error" *ngIf="form.controls['price'].invalid && (form.controls['price'].dirty || form.controls['price'].touched)">
+                error_outline
+              </mat-icon>
+          </mat-form-field>
+        </div>
+
+        <div class="sm:basis-1/2 px-2">
+          <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Devise *</mat-label>
+              <mat-select formControlName="currency">
+                <mat-option *ngFor="let currency of currencyList" [value]="currency.value">
+                    {{currency.name}}
+                </mat-option>
+              </mat-select>
+
+              <mat-error *ngIf="form.controls['currency'].hasError('required')">
+                La devise est requise
+              </mat-error>
+
+              <mat-icon matSuffix class="mat-error" *ngIf="form.controls['currency'].invalid && (form.controls['currency'].dirty || form.controls['currency'].touched)">
+                error_outline
+              </mat-icon>
+          </mat-form-field>
+        </div>
+
+        <div class="sm:basis-1/2 px-2">
+          <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Service possible *</mat-label>
+              <mat-select formControlName="processOption">
+                <mat-option *ngFor="let processOption of processOptionList" [value]="processOption.value">
+                    {{processOption.name}}
+                </mat-option>
+              </mat-select>
+
+              <mat-error *ngIf="form.controls['processOption'].hasError('required')">
+                Le service possible est requis
+              </mat-error>
+
+              <mat-icon matSuffix class="mat-error" *ngIf="form.controls['processOption'].invalid && (form.controls['processOption'].dirty || form.controls['processOption'].touched)">
+                error_outline
+              </mat-icon>
+          </mat-form-field>
+        </div>
+        
+        <div class="sm:basis-1/2 px-2">
+          <mat-slide-toggle formControlName="isCustomizable" class="my-3" labelPosition="after">
+              {{form.controls['isCustomizable'].value ? 'Personalisable' : 'Non personalisable'}}
+          </mat-slide-toggle>
+        </div>
+      </div>
+    </mat-expansion-panel>
+
+    <mat-expansion-panel *ngIf="form.controls['isCustomizable'].value" expanded="true">
+      <mat-expansion-panel-header>
+        <mat-panel-title>  
+          Ingretients
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+        
+      <div class="p-3">
+        <button mat-button (click)="updateIngredients()">
+          <mat-icon>edit</mat-icon>
+          Modifier les ingredients
+        </button>
+      </div>
+
+      <ngx-datatable
+        class="material mx-3"
+        [limit]="10"
+        [columnMode]="'force'"
+        [headerHeight]="50"
+        [footerHeight]="50"
+        [rowHeight]="'auto'"
+        [rows]="ingredients"
+        [messages]="{emptyMessage: 'Aucune information', totalMessage: ' au total'}">
+        
+        <ngx-datatable-column [sortable]="false" [headerClass]="'col-photo'" [cellClass]="'col-photo'">
+          <ng-template let-row="row" ngx-datatable-cell-template>
+            <img src="{{row.ingredient.photoPath}}" alt="image" width="50px">
+          </ng-template>
+        </ngx-datatable-column>
+        
+        <ngx-datatable-column name="Ingrédient">
+          <ng-template let-row="row" ngx-datatable-cell-template>{{row.ingredient.name}}</ng-template>
+        </ngx-datatable-column>
+
+        <ngx-datatable-column name="Facturation" [sortable]="false">
+          <ng-template ngx-datatable-cell-template let-row="row">
+            <select class="w-100" [(ngModel)]="row.includeOption" [ngModelOptions]="{standalone: true}">
+              <option value="Free" selected>Gratuit</option>
+              <option value="Pricing">Payant</option>
+            </select>
+          </ng-template>
+        </ngx-datatable-column>
+
+        <ngx-datatable-column name="Montant" [sortable]="false">
+          <ng-template ngx-datatable-cell-template let-row="row">
+            <input type="text" class="w-100" [(ngModel)]="row.includePricing" [ngModelOptions]="{standalone: true}">
+          </ng-template>
+        </ngx-datatable-column>
+      </ngx-datatable>
+
+
+    </mat-expansion-panel>
+  </mat-accordion>
+</form>

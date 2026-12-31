@@ -1,0 +1,282 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{0D8DFD31-5059-45A8-9142-C6AE4DEBFFAD}|Gamma.Service.WebApiHost\\Gamma.Service.WebApiHost.csproj|c:\\users\\tgaou\\source\\repos\\collaborator\\gammabe\\gamma\\gamma.service.webapihost\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D8DFD31-5059-45A8-9142-C6AE4DEBFFAD}|Gamma.Service.WebApiHost\\Gamma.Service.WebApiHost.csproj|solutionrelative:gamma.service.webapihost\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DBBE73A6-3826-4D43-B07C-43345242FB10}|Gamma.Business.Tests\\Gamma.Business.Tests.csproj|c:\\users\\tgaou\\source\\repos\\collaborator\\gammabe\\gamma\\gamma.business.tests\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DBBE73A6-3826-4D43-B07C-43345242FB10}|Gamma.Business.Tests\\Gamma.Business.Tests.csproj|solutionrelative:gamma.business.tests\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{29C70477-6EC2-4C79-99AB-E031725D3BB0}|Gamma.Data.Tests\\Gamma.Data.Tests.csproj|c:\\users\\tgaou\\source\\repos\\collaborator\\gammabe\\gamma\\gamma.data.tests\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{29C70477-6EC2-4C79-99AB-E031725D3BB0}|Gamma.Data.Tests\\Gamma.Data.Tests.csproj|solutionrelative:gamma.data.tests\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D8DFD31-5059-45A8-9142-C6AE4DEBFFAD}|Gamma.Service.WebApiHost\\Gamma.Service.WebApiHost.csproj|c:\\users\\tgaou\\source\\repos\\collaborator\\gammabe\\gamma\\gamma.service.webapihost\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{0D8DFD31-5059-45A8-9142-C6AE4DEBFFAD}|Gamma.Service.WebApiHost\\Gamma.Service.WebApiHost.csproj|solutionrelative:gamma.service.webapihost\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D8DFD31-5059-45A8-9142-C6AE4DEBFFAD}|Gamma.Service.WebApiHost\\Gamma.Service.WebApiHost.csproj|c:\\users\\tgaou\\source\\repos\\collaborator\\gammabe\\gamma\\gamma.service.webapihost\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{0D8DFD31-5059-45A8-9142-C6AE4DEBFFAD}|Gamma.Service.WebApiHost\\Gamma.Service.WebApiHost.csproj|solutionrelative:gamma.service.webapihost\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D8DFD31-5059-45A8-9142-C6AE4DEBFFAD}|Gamma.Service.WebApiHost\\Gamma.Service.WebApiHost.csproj|c:\\users\\tgaou\\source\\repos\\collaborator\\gammabe\\gamma\\gamma.service.webapihost\\startup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D8DFD31-5059-45A8-9142-C6AE4DEBFFAD}|Gamma.Service.WebApiHost\\Gamma.Service.WebApiHost.csproj|solutionrelative:gamma.service.webapihost\\startup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C86E7EBC-CEC2-46F0-9207-FE6ECE70DB73}|Gamma.Service.Clients\\Gamma.Service.Clients.csproj|c:\\users\\tgaou\\source\\repos\\collaborator\\gammabe\\gamma\\gamma.service.clients\\identity\\identityclient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C86E7EBC-CEC2-46F0-9207-FE6ECE70DB73}|Gamma.Service.Clients\\Gamma.Service.Clients.csproj|solutionrelative:gamma.service.clients\\identity\\identityclient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D8DFD31-5059-45A8-9142-C6AE4DEBFFAD}|Gamma.Service.WebApiHost\\Gamma.Service.WebApiHost.csproj|c:\\users\\tgaou\\source\\repos\\collaborator\\gammabe\\gamma\\gamma.service.webapihost\\controllers\\identitycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D8DFD31-5059-45A8-9142-C6AE4DEBFFAD}|Gamma.Service.WebApiHost\\Gamma.Service.WebApiHost.csproj|solutionrelative:gamma.service.webapihost\\controllers\\identitycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D8DFD31-5059-45A8-9142-C6AE4DEBFFAD}|Gamma.Service.WebApiHost\\Gamma.Service.WebApiHost.csproj|c:\\users\\tgaou\\source\\repos\\collaborator\\gammabe\\gamma\\gamma.service.webapihost\\controllers\\administrationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D8DFD31-5059-45A8-9142-C6AE4DEBFFAD}|Gamma.Service.WebApiHost\\Gamma.Service.WebApiHost.csproj|solutionrelative:gamma.service.webapihost\\controllers\\administrationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D8DFD31-5059-45A8-9142-C6AE4DEBFFAD}|Gamma.Service.WebApiHost\\Gamma.Service.WebApiHost.csproj|c:\\users\\tgaou\\source\\repos\\collaborator\\gammabe\\gamma\\gamma.service.webapihost\\controllers\\interactioncontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D8DFD31-5059-45A8-9142-C6AE4DEBFFAD}|Gamma.Service.WebApiHost\\Gamma.Service.WebApiHost.csproj|solutionrelative:gamma.service.webapihost\\controllers\\interactioncontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D8DFD31-5059-45A8-9142-C6AE4DEBFFAD}|Gamma.Service.WebApiHost\\Gamma.Service.WebApiHost.csproj|c:\\users\\tgaou\\source\\repos\\collaborator\\gammabe\\gamma\\gamma.service.webapihost\\cleanoperationidprocessor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D8DFD31-5059-45A8-9142-C6AE4DEBFFAD}|Gamma.Service.WebApiHost\\Gamma.Service.WebApiHost.csproj|solutionrelative:gamma.service.webapihost\\cleanoperationidprocessor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D8DFD31-5059-45A8-9142-C6AE4DEBFFAD}|Gamma.Service.WebApiHost\\Gamma.Service.WebApiHost.csproj|c:\\users\\tgaou\\source\\repos\\collaborator\\gammabe\\gamma\\gamma.service.webapihost\\controllers\\paymentwebhookcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D8DFD31-5059-45A8-9142-C6AE4DEBFFAD}|Gamma.Service.WebApiHost\\Gamma.Service.WebApiHost.csproj|solutionrelative:gamma.service.webapihost\\controllers\\paymentwebhookcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F40D5468-7B91-41C7-BFA8-84B94C4F8F87}|Gamma.Business.Models\\Gamma.Business.Models.csproj|c:\\users\\tgaou\\source\\repos\\collaborator\\gammabe\\gamma\\gamma.business.models\\requests\\paymentrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F40D5468-7B91-41C7-BFA8-84B94C4F8F87}|Gamma.Business.Models\\Gamma.Business.Models.csproj|solutionrelative:gamma.business.models\\requests\\paymentrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25202931-8B19-4D6B-9B8C-919BF13F4F40}|Gamma.Data\\Gamma.Data.csproj|c:\\users\\tgaou\\source\\repos\\collaborator\\gammabe\\gamma\\gamma.data\\contexts\\gammacontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25202931-8B19-4D6B-9B8C-919BF13F4F40}|Gamma.Data\\Gamma.Data.csproj|solutionrelative:gamma.data\\contexts\\gammacontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{25202931-8B19-4D6B-9B8C-919BF13F4F40}|Gamma.Data\\Gamma.Data.csproj|c:\\users\\tgaou\\source\\repos\\collaborator\\gammabe\\gamma\\gamma.data\\applicationunitofwork.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{25202931-8B19-4D6B-9B8C-919BF13F4F40}|Gamma.Data\\Gamma.Data.csproj|solutionrelative:gamma.data\\applicationunitofwork.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{652FFE6A-81A5-4EAD-B73A-13E784FCE38E}|Gamma.Data.Entities\\Gamma.Data.Entities.csproj|c:\\users\\tgaou\\source\\repos\\collaborator\\gammabe\\gamma\\gamma.data.entities\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{652FFE6A-81A5-4EAD-B73A-13E784FCE38E}|Gamma.Data.Entities\\Gamma.Data.Entities.csproj|solutionrelative:gamma.data.entities\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Service.WebApiHost\\Program.cs",
+              "RelativeDocumentMoniker": "Gamma.Service.WebApiHost\\Program.cs",
+              "ToolTip": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Service.WebApiHost\\Program.cs*",
+              "RelativeToolTip": "Gamma.Service.WebApiHost\\Program.cs*",
+              "ViewState": "AgIAAAkAAAAAAAAAAAD4vxoAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-04T23:04:34.019Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "appsettings.Development.json",
+              "DocumentMoniker": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Service.WebApiHost\\appsettings.Development.json",
+              "RelativeDocumentMoniker": "Gamma.Service.WebApiHost\\appsettings.Development.json",
+              "ToolTip": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Service.WebApiHost\\appsettings.Development.json",
+              "RelativeToolTip": "Gamma.Service.WebApiHost\\appsettings.Development.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-10-04T22:31:16.929Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Service.WebApiHost\\appsettings.json",
+              "RelativeDocumentMoniker": "Gamma.Service.WebApiHost\\appsettings.json",
+              "ToolTip": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Service.WebApiHost\\appsettings.json",
+              "RelativeToolTip": "Gamma.Service.WebApiHost\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-10-04T22:31:12.709Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "InteractionController.cs",
+              "DocumentMoniker": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Service.WebApiHost\\Controllers\\InteractionController.cs",
+              "RelativeDocumentMoniker": "Gamma.Service.WebApiHost\\Controllers\\InteractionController.cs",
+              "ToolTip": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Service.WebApiHost\\Controllers\\InteractionController.cs",
+              "RelativeToolTip": "Gamma.Service.WebApiHost\\Controllers\\InteractionController.cs",
+              "ViewState": "AgIAAMUDAAAAAAAAAAAQwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-07T04:24:11.465Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "CleanOperationIdProcessor.cs",
+              "DocumentMoniker": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Service.WebApiHost\\CleanOperationIdProcessor.cs",
+              "RelativeDocumentMoniker": "Gamma.Service.WebApiHost\\CleanOperationIdProcessor.cs",
+              "ToolTip": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Service.WebApiHost\\CleanOperationIdProcessor.cs",
+              "RelativeToolTip": "Gamma.Service.WebApiHost\\CleanOperationIdProcessor.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-07T03:37:06.44Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "IdentityController.cs",
+              "DocumentMoniker": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Service.WebApiHost\\Controllers\\IdentityController.cs",
+              "RelativeDocumentMoniker": "Gamma.Service.WebApiHost\\Controllers\\IdentityController.cs",
+              "ToolTip": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Service.WebApiHost\\Controllers\\IdentityController.cs",
+              "RelativeToolTip": "Gamma.Service.WebApiHost\\Controllers\\IdentityController.cs",
+              "ViewState": "AgIAABsBAAAAAAAAAAAwwG4BAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-07T03:32:45.003Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Data.Tests\\Program.cs",
+              "RelativeDocumentMoniker": "Gamma.Data.Tests\\Program.cs",
+              "ToolTip": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Data.Tests\\Program.cs",
+              "RelativeToolTip": "Gamma.Data.Tests\\Program.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAABUAAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-22T23:23:57.543Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Business.Tests\\Program.cs",
+              "RelativeDocumentMoniker": "Gamma.Business.Tests\\Program.cs",
+              "ToolTip": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Business.Tests\\Program.cs*",
+              "RelativeToolTip": "Gamma.Business.Tests\\Program.cs*",
+              "ViewState": "AgIAAEYAAAAAAAAAAAAiwF4AAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-22T23:31:48.163Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "AdministrationController.cs",
+              "DocumentMoniker": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Service.WebApiHost\\Controllers\\AdministrationController.cs",
+              "RelativeDocumentMoniker": "Gamma.Service.WebApiHost\\Controllers\\AdministrationController.cs",
+              "ToolTip": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Service.WebApiHost\\Controllers\\AdministrationController.cs",
+              "RelativeToolTip": "Gamma.Service.WebApiHost\\Controllers\\AdministrationController.cs",
+              "ViewState": "AgIAAEwAAAAAAAAAAAAQwPAAAABEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-07T04:24:26.523Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "IdentityClient.cs",
+              "DocumentMoniker": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Service.Clients\\Identity\\IdentityClient.cs",
+              "RelativeDocumentMoniker": "Gamma.Service.Clients\\Identity\\IdentityClient.cs",
+              "ToolTip": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Service.Clients\\Identity\\IdentityClient.cs",
+              "RelativeToolTip": "Gamma.Service.Clients\\Identity\\IdentityClient.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAANAFAABVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-07T02:56:27.305Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Startup.cs",
+              "DocumentMoniker": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Service.WebApiHost\\Startup.cs",
+              "RelativeDocumentMoniker": "Gamma.Service.WebApiHost\\Startup.cs",
+              "ToolTip": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Service.WebApiHost\\Startup.cs",
+              "RelativeToolTip": "Gamma.Service.WebApiHost\\Startup.cs",
+              "ViewState": "AgIAAGUAAAAAAAAAAAAjwHgAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-23T00:17:35.899Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "PaymentWebhookController.cs",
+              "DocumentMoniker": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Service.WebApiHost\\Controllers\\PaymentWebhookController.cs",
+              "RelativeDocumentMoniker": "Gamma.Service.WebApiHost\\Controllers\\PaymentWebhookController.cs",
+              "ToolTip": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Service.WebApiHost\\Controllers\\PaymentWebhookController.cs",
+              "RelativeToolTip": "Gamma.Service.WebApiHost\\Controllers\\PaymentWebhookController.cs",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAwwC4AAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-22T23:44:26.133Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "PaymentRequest.cs",
+              "DocumentMoniker": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Business.Models\\Requests\\PaymentRequest.cs",
+              "RelativeDocumentMoniker": "Gamma.Business.Models\\Requests\\PaymentRequest.cs",
+              "ToolTip": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Business.Models\\Requests\\PaymentRequest.cs",
+              "RelativeToolTip": "Gamma.Business.Models\\Requests\\PaymentRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-22T23:26:04.9Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "ApplicationUnitOfWork.cs",
+              "DocumentMoniker": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Data\\ApplicationUnitOfWork.cs",
+              "RelativeDocumentMoniker": "Gamma.Data\\ApplicationUnitOfWork.cs",
+              "ToolTip": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Data\\ApplicationUnitOfWork.cs",
+              "RelativeToolTip": "Gamma.Data\\ApplicationUnitOfWork.cs",
+              "ViewState": "AgIAAOQAAAAAAAAAAADwv/QAAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-22T23:20:03.535Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "User.cs",
+              "DocumentMoniker": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Data.Entities\\User.cs",
+              "RelativeDocumentMoniker": "Gamma.Data.Entities\\User.cs",
+              "ToolTip": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Data.Entities\\User.cs",
+              "RelativeToolTip": "Gamma.Data.Entities\\User.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-22T22:26:07.948Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "GammaContext.cs",
+              "DocumentMoniker": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Data\\Contexts\\GammaContext.cs",
+              "RelativeDocumentMoniker": "Gamma.Data\\Contexts\\GammaContext.cs",
+              "ToolTip": "C:\\Users\\tgaou\\source\\repos\\collaborator\\gammabe\\Gamma\\Gamma.Data\\Contexts\\GammaContext.cs",
+              "RelativeToolTip": "Gamma.Data\\Contexts\\GammaContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-22T22:22:13.316Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+@import "../../theme/styles/variables";
+
+::ng-deep.mat-toolbar{
+    .mat-form-field-wrapper{
+        padding-bottom: 0px !important;
+    }
+}
+
+::ng-deep.mat-form-field-infix{
+    padding-top: 0px !important;
+    width: 100px !important;
+}
+
+::ng-deep.mat-tab-label {
+    margin: 0 5px !important;
+}
+
+::ng-deep.mat-drawer-content{
+    overflow: initial !important;
+    min-height: auto !important;
+}
+
+::ng-deep.mat-list-item-content{
+    padding: 0 5px !important;
+}
+
+.toolbar-title{
+    width: calc(100% - 160px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.message-start{
+    padding-top: 50px; 
+}
+
+.message-page{
+    position: relative;
+    display: grid !important;
+}
+
+.message-list{
+    height: calc(100vh - 215px);
+}
+
+.conversation-list{
+    height: calc(100vh - 162px);
+}
+
+.message-container{
+    height: 100%;
+}
+
+.message-content-drawer{
+    min-height: 200px !important;
+}
+
+.message-toolbar{
+    background: transparent !important;
+    height: 40px;
+    margin-top: -40px;
+    .author-img{
+        width: 34px;
+        height: 34px;
+    }
+    .author-name{
+        font-size: 12px;
+        font-weight: 400;
+    }
+     
+}
+
+.message{
+    border-radius: 0;
+    .talk-item{
+        height: 100%;
+    }
+    .message{
+        white-space: unset;
+        text-overflow: unset;       
+        span{
+            padding: 6px 10px;
+            border-radius: 4px;
+            display: inline-block;
+            font-size: 12px;
+        }
+    }
+    .message-date{
+        opacity: 0.8;
+    }
+    .empty{
+        mat-icon{
+            font-size: 220px;
+            height: 220px;
+            width: 220px;
+            opacity: 0.4;
+        }
+        p{
+            font-size: 12px;
+            opacity: 0.8;
+        }
+    }
+    img{
+        padding: 12px 12px;
+    }
+}
+
+.message-actions{
+    height: 70px;
+    width: -webkit-fill-available;
+    width: -moz-available;
+    width: stretch;
+    position: fixed;
+    z-index: 999999;
+    bottom: 0px;
+    padding: 12px;
+    margin-right: 10px;
+}    
+
+.message-status-icon{
+    font-size: 12px;
+    height: 14px;
+    width: 14px;
+    line-height: 22px;
+    margin-right: 6px;
+}
+
+.author-status{
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.message{
+    border-right: 1px solid transparent;
+    overflow: hidden;   
+}
+
+.message-item {
+    background-color: white;
+}
+
+.message-selection-item {
+    background-color: white;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.group-form{
+    padding-top: 50px; 
+}
+
+.person-wrapper{
+    position:relative; 
+    min-height: 150px;
+}
+.person-details{
+    position: relative;
+    width: calc(100% - 60px) !important;
+    height: 56px;
+    .person-details-top{
+        align-items: start !important;
+    }  
+}
+.person-name{
+    font-weight: 600;
+}
+.person-name-listing{
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.person-content{
+    .more-btn{
+        position: absolute;
+        right: 0;
+        top: 0;
+        z-index: 1;
+    }
+    .person-img{
+        width: 56px;
+        height: 56px;
+        position: relative;
+        text-align: center;
+        img{
+            border-radius: 50%;
+            width: 56px;
+            height: 56px;
+        }
+    }
+    .info-list{
+        position: relative;
+        span{
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+    }
+}
+
+.meta-info{
+    font-size: 9px;
+}

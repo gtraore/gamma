@@ -1,0 +1,242 @@
+<app-content-header 
+  [customIcon]="'menu-communication'"
+  [title]="title"
+  [hideBreadcrumb]="false"
+  [hasBgImage]="true" 
+  [class]="'pb-4'"></app-content-header>
+
+<mat-progress-bar *ngIf="loading" mode="indeterminate"></mat-progress-bar>
+
+<div class="subheading-2 p-3" *ngIf="step !== 'stepSearchPersons'">
+  <div class="mb-3">
+    Étape {{stepNumber}}/3 :  
+    {{step === 'stepSelectPersons' ? 'Sélectionner les personnes' : ''}}
+    {{step === 'stepEnterMessage' ? 'Sélectionner le type de message' : ''}}
+    {{step === 'stepConfirm' ? 'Confirmation d\'envoi' : ''}}
+  </div>
+
+  <div class="flex-row">
+    <button mat-raised-button (click)="onNext()" class="mr-3" color="primary"
+      [disabled]="selectedRows.length == 0">
+      {{step === 'stepConfirm' ? 'Confirmer' : 'Suivant'}}
+    </button>
+  
+    <button mat-button (click)="onCancel()">
+      Annuler
+    </button>
+  </div>
+</div>
+
+<form [formGroup]="searchForm"
+  [class.hide]="step !== 'stepSearchPersons'">
+  <mat-card class="m-3 p-3 border">
+    <mat-card-content>
+      <div class="subheading-1 text-bold-500 color-orange">
+        Filtres
+      </div>
+
+        <div class="sm:basis-1/4 px-2">
+          <mat-form-field class="w-100">
+            <input matInput #searchFirstname formControlName="firstName" placeholder="Prénom">
+          </mat-form-field>
+        </div>
+
+        <div class="sm:basis-1/4 px-2">
+          <mat-form-field class="w-100">
+            <input matInput #searchName formControlName="name" placeholder="Nom">
+          </mat-form-field>
+        </div>
+
+        <div class="sm:basis-1/4 justify-end items-center content-center px-2">
+          <button mat-button type="button" color="primary"
+            #menuTrigger="matMenuTrigger" [matMenuTriggerFor]="filterMenu">
+            Recherche avancée<mat-icon>arrow_drop_down</mat-icon>
+          </button>
+        </div>
+      </div>
+
+      <mat-menu #filterMenu="matMenu">
+        <button mat-icon-button class="closeAction" (click)="menuTrigger.closeMenu()" type="button">
+          <mat-icon>close</mat-icon>
+        </button>
+        <div class="flex-row flex-wrap filter-ctn px-2 pt-4 pb-2">
+          <div class="basis-full px-2 mt-2">
+            <button mat-raised-button color="primary" class="pull-right" type="button" (click)="triggerSearch(); menuTrigger.closeMenu();">
+              <mat-icon class="mr-1">search</mat-icon>Rechercher
+            </button>
+            <button mat-stroked-button type="button" class="pull-right mr-3" (click)="resetSearchForm()">
+              Réinitialiser
+            </button>
+          </div>
+        </div>
+      </mat-menu>
+    </mat-card-content>
+  </mat-card>
+</form>
+
+<div class="flex-row justify-end px-3 py-2">
+  <button mat-raised-button color="primary" type="button" 
+    *ngIf="step === 'stepSearchPersons'"
+    (click)="onNext()">
+    <mat-icon class="mr-2">mail_outline</mat-icon>Envoyer
+  </button>
+</div>
+
+<ng-container *ngIf="step === 'stepSearchPersons' || step === 'stepSelectPersons'" 
+  [ngTemplateOutlet]="stepSearchAndSelectPersons">
+</ng-container>
+
+<ng-container *ngIf="step === 'stepEnterMessage'" [ngTemplateOutlet]="stepEnterMessage">
+
+</ng-container>
+
+<ng-container *ngIf="step === 'stepConfirm'" [ngTemplateOutlet]="stepConfirm">
+</ng-container>
+
+<ng-template #stepSearchAndSelectPersons>
+  <div class="p-3">
+    <ngx-datatable
+      #table
+      class="hidden gt-xs:block material"
+      [rows]="pageRows"
+      [count]="total"
+      [offset]="pageOffset"
+      [limit]="pageSize"
+      [externalPaging]="true"
+      [sorts]="[sort]"
+      [sortType]="'single'"
+      [columnMode]="'force'"
+      [headerHeight]="50"
+      [footerHeight]="50"
+      [rowHeight]="'auto'"
+      [loadingIndicator]="loadingIndicator"
+      [selected]="selectedRows"
+      [selectionType]="SelectionType.checkbox"
+      (select)="onSelect($event)"
+      [messages]="{
+        emptyMessage: 'Aucune information',
+        totalMessage: ' au total'
+      }"
+      (page)="onChangePage($event)"
+      (sort)="onSort($event)"
+    >
+      <ngx-datatable-column
+        *ngIf="step === 'stepSelectPersons'"
+        [width]="60"
+        [sortable]="false"
+        [canAutoResize]="false"
+        [draggable]="false"
+        [resizeable]="false"
+        [headerCheckboxable]="true"
+        [checkboxable]="true"
+      >
+      </ngx-datatable-column>
+  
+      <ngx-datatable-column name="Prénom">
+        <ng-template let-row="row" ngx-datatable-cell-template>{{row.firstName}}</ng-template>
+      </ngx-datatable-column>
+      
+      <ngx-datatable-column name="Nom">
+        <ng-template let-row="row" ngx-datatable-cell-template>{{row.name}}</ng-template>
+      </ngx-datatable-column>
+    </ngx-datatable>
+  
+    <div class="flex-row justify-end py-3">
+      <button mat-raised-button color="primary" type="button" 
+        *ngIf="step === 'stepSearchPersons'"
+        (click)="sendNotification()">
+        <mat-icon class="mr-2">mail_outline</mat-icon>Envoyer
+      </button>
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #stepEnterMessage>
+  <form [formGroup]="form" class="flex-row p-2">
+    <div class="flex-row flex-wrap justify-center items-center content-center basis-1/2">
+      <div class="basis-full px-2">
+        <mat-form-field class="w-100">
+          <mat-select placeholder="Sélectionner un modèle de message *" formControlName="template">
+            <mat-option *ngFor="let item of notificationTemplates" [value]="item">
+              {{item.subject}} ({{templateTypeMap[item.type]}})
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="form.controls['template'].hasError('required')">Le modèle de message est requis</mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="basis-full px-2">
+        <mat-form-field class="w-100">
+          <mat-select placeholder="Mode d'envoi *" formControlName="communicationMode">
+            <mat-option *ngFor="let mode of communicationModes" [value]="mode.value">
+              {{mode.name}}
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="form.controls['communicationMode'].hasError('required')">Le mode d'envoi est requis</mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="basis-full px-2">
+        <mat-form-field class="w-100">
+          <input matInput placeholder="Sujet *" formControlName="subject">
+          <mat-error *ngIf="form.controls['subject'].hasError('required')">Le sujet est requis</mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="basis-full px-2">
+        <mat-form-field class="w-100">
+          <textarea  matInput placeholder="Email Message" formControlName="emailMessage"
+            matTextareaAutosize 
+            matAutosizeMinRows="5"
+            matAutosizeMaxRows="10">
+          </textarea>
+        </mat-form-field>
+      </div>
+
+      <div class="basis-full px-2">
+        <mat-form-field class="w-100">
+          <textarea  matInput placeholder="SMS Message" formControlName="smsMessage"
+            matTextareaAutosize 
+            matAutosizeMinRows="5"
+            matAutosizeMaxRows="10">
+          </textarea>
+        </mat-form-field>
+      </div>
+
+      <div class="basis-full px-2">
+        <mat-slide-toggle formControlName="saveTemplate" class="my-3" labelPosition="after">
+          Enregistrer le template
+        </mat-slide-toggle>
+      </div>
+    </div>
+  </form>
+</ng-template>
+
+<ng-template #stepConfirm>
+  <div class="p-3">
+    <ngx-datatable
+      #table
+      class="material"
+      [rows]="selectedRows"
+      [count]="selectedRows.length"
+      [columnMode]="'force'"
+      [headerHeight]="50"
+      [footerHeight]="50"
+      [rowHeight]="'auto'"
+      [loadingIndicator]="loadingIndicator"
+      [messages]="{
+        emptyMessage: 'Aucune information',
+        totalMessage: ' au total'
+      }"
+    >
+      <ngx-datatable-column name="Prénom">
+        <ng-template let-row="row" ngx-datatable-cell-template>{{row.firstName}}</ng-template>
+      </ngx-datatable-column>
+      
+      <ngx-datatable-column name="Nom">
+        <ng-template let-row="row" ngx-datatable-cell-template>{{row.name}}</ng-template>
+      </ngx-datatable-column>
+    </ngx-datatable>
+  </div>
+</ng-template>
+

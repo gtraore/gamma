@@ -1,0 +1,22 @@
+<app-content-header
+  [customIcon]="'icon-clients'"
+  [title]="'Ajout livreur'"
+  [hideBreadcrumb]="false"
+  [hasBgImage]="true"
+  [class]="'pb-4'"
+></app-content-header>
+
+<mat-toolbar class="flex-row flex-wrap justify-between items-center content-center px-3 content-toolbar">
+  <div></div>
+  <div>
+    <button mat-button (click)="submit()">
+      <mat-icon>save</mat-icon>
+      Enregistrer
+    </button>
+  </div>
+</mat-toolbar>
+
+<div class="p-3">
+  <app-delivrer-profile #profileComponent>
+  </app-delivrer-profile>
+</div>

@@ -1,0 +1,15 @@
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Business.Models\obj\Debug\net9.0\Gamma.Business.Models.csproj.AssemblyReference.cache
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Business.Models\obj\Debug\net9.0\Gamma.Business.Models.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Business.Models\obj\Debug\net9.0\Gamma.Business.Models.AssemblyInfoInputs.cache
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Business.Models\obj\Debug\net9.0\Gamma.Business.Models.AssemblyInfo.cs
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Business.Models\obj\Debug\net9.0\Gamma.Business.Models.csproj.CoreCompileInputs.cache
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Business.Models\bin\Debug\net9.0\Gamma.Business.Models.deps.json
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Business.Models\bin\Debug\net9.0\Gamma.Business.Models.dll
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Business.Models\bin\Debug\net9.0\Gamma.Business.Models.pdb
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Business.Models\bin\Debug\net9.0\Gamma.Data.Entities.dll
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Business.Models\bin\Debug\net9.0\Gamma.Data.Entities.pdb
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Business.Models\obj\Debug\net9.0\Gamma.Bu.802CD744.Up2Date
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Business.Models\obj\Debug\net9.0\Gamma.Business.Models.dll
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Business.Models\obj\Debug\net9.0\refint\Gamma.Business.Models.dll
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Business.Models\obj\Debug\net9.0\Gamma.Business.Models.pdb
+C:\Users\tgaou\source\repos\collaborator\gammabe\Gamma\Gamma.Business.Models\obj\Debug\net9.0\ref\Gamma.Business.Models.dll

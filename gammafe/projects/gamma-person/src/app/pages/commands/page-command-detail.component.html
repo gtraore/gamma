@@ -1,0 +1,21 @@
+<mat-toolbar class="flex-row flex-wrap justify-between items-center content-center px-3 content-toolbar">
+  <div>
+    <button mat-button (click)="goBack()">
+      <i class="icon-back mr-2"></i>Retour
+    </button>
+  </div>
+  <div>
+    <button mat-button (click)="submit()">
+      <mat-icon>save</mat-icon>
+      Enregistrer
+    </button>
+  </div>
+</mat-toolbar>
+
+<form [formGroup]="form" class="flex-column p-3">
+  <ng-container *ngIf="!isCreation">
+  </ng-container>
+
+  <div class="flex-column gt-xs:flex-row gt-xs:flex-wrap">
+  </div>
+</form>

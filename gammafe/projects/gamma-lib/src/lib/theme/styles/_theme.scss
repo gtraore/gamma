@@ -1,0 +1,41 @@
+@use '@angular/material' as mat;
+@include mat.core();
+
+/*@import 'typography';
+@import 'theme-reset';
+
+$gamma-typography: mat-custom-typography-config();
+@include mat.core-theme($gamma-typography);
+
+.app{
+  &.gamma-blue{
+    @import "skins/gamma-blue";
+
+    $gamma-theme: mat.define-light-theme((
+    color: (
+      primary: $gamma-primary,
+      accent: $gamma-accent,
+      warn: $gamma-warn,
+    )));
+
+    @include mat.all-component-themes($gamma-theme);
+    @include theme-reset($gamma-theme, $gamma-typography);
+  }
+}*/
+
+$gamma-primary: mat.define-palette(mat.$gray-palette, 700, 100, 800);
+//$gamma-secondary: mat.define-palette(mat.$gray-palette, 300, 50, 400);
+$gamma-accent: mat.define-palette(mat.$light-blue-palette, 700, 100, 800);
+$gamma-warn: mat.define-palette(mat.$red-palette, 500, 100, 800);
+
+$gamma-theme: mat.define-light-theme((
+ color: (
+   primary: $gamma-primary,
+   accent: $gamma-accent,
+   warn: $gamma-warn,
+ ),
+ typography: mat.define-typography-config(),
+ density: 0,
+));
+
+@include mat.all-component-themes($gamma-theme);

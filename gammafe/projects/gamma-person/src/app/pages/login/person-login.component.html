@@ -1,0 +1,11 @@
+<app-login 
+  [loading]="loading" 
+  [userNameLabel]="'Email'"
+  (onSubmitLogin)="onSubmit($event)"
+  [sectionTemplate]="inscriptionLink"
+>
+</app-login>
+
+<ng-template #inscriptionLink>
+  <a routerLink="/inscription" class="w-100 mb-4 text-center">S'inscrire sur l'application</a>
+</ng-template>

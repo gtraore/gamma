@@ -1,0 +1,187 @@
+<app-content-header
+  [customIcon]="'icon-clients'"
+  [title]="'Outil'"
+  [hideBreadcrumb]="false"
+  [hasBgImage]="true"
+  [class]="'pb-4'"
+></app-content-header>
+
+<mat-toolbar class="flex-row flex-wrap justify-between items-center content-center px-3 content-toolbar">
+  <div>
+    <button mat-button (click)="goBack()">
+      <i class="icon-back mr-2"></i>Retour
+    </button>
+  </div>
+  <div>
+    <button mat-button (click)="submit()">
+      <mat-icon>save</mat-icon>
+      Enregistrer
+    </button>
+  </div>
+</mat-toolbar>
+
+<form [formGroup]="form" class="flex-column p-3">
+  <ng-container *ngIf="!isCreation">
+    <div *ngIf="hasPhoto" class="justify-center items-center content-center p-3"> 
+        <img src="{{toolDetail?.photoPath}}" alt="image" (click)="openFile()" height="100px">
+        <input type="file" name="file" style="display:none" id="photoSelector"
+            (change)="onFileUpload($event)" accept=".jpg,.jpeg,.png,.gif,.bmp"
+            placeholder="Téléverser une photo">
+    </div>
+    <div class="sm:basis-1/2 px-2">
+      <mat-slide-toggle formControlName="isActive" class="my-3" labelPosition="after">
+        {{form.controls['isActive'].value ? 'Actif' : 'Inactif'}}
+      </mat-slide-toggle>
+    </div>
+
+    <div class="sm:basis-1/2"></div>
+  </ng-container>
+
+  <div class="flex-column gt-xs:flex-row gt-xs:flex-wrap">
+    <div class="sm:basis-1/2 px-2">
+      <autocomplete placeholder="Fournisseur" [values]="providers" required="true"
+          idField="id" valueField="name" formControlName="providerId">
+      </autocomplete>
+    </div>
+
+    <div class="sm:basis-1/2 px-2">
+      <autocomplete placeholder="Catégorie" [values]="toolCategories" required="true"
+          idField="id" valueField="name" formControlName="toolCategoryId">
+      </autocomplete>
+    </div>
+
+    <div class="sm:basis-1/3 px-2">
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Nom *</mat-label>
+        <input matInput formControlName="name">
+        
+        <mat-error *ngIf="form.controls['name'].hasError('required')">
+          Le nom est requis
+        </mat-error>
+
+        <mat-icon matSuffix class="mat-error" *ngIf="form.controls['name'].invalid && (form.controls['name'].dirty || form.controls['name'].touched)">
+          error_outline
+        </mat-icon>
+      </mat-form-field>
+    </div>
+
+    <div class="sm:basis-1/3 px-2">
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Poids *</mat-label>
+        <input matInput formControlName="weight">
+        
+        <mat-error *ngIf="form.controls['weight'].hasError('required')">
+          Le poids est requis
+        </mat-error>
+
+        <mat-icon matSuffix class="mat-error" *ngIf="form.controls['weight'].invalid && (form.controls['weight'].dirty || form.controls['weight'].touched)">
+          error_outline
+        </mat-icon>
+      </mat-form-field>
+    </div>
+
+    <div class="sm:basis-1/3 px-2">
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Dimension</mat-label>
+        <input matInput formControlName="dimension">
+        
+        <mat-error *ngIf="form.controls['dimension'].hasError('required')">
+          La dimension est requise
+        </mat-error>
+
+        <mat-icon matSuffix class="mat-error" *ngIf="form.controls['dimension'].invalid && (form.controls['dimension'].dirty || form.controls['dimension'].touched)">
+          error_outline
+        </mat-icon>
+      </mat-form-field>
+    </div>
+
+    <div class="px-2">
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Description *</mat-label>
+        <input matInput formControlName="description">
+      </mat-form-field>
+    </div>
+
+    <div class="sm:basis-1/2 px-2">
+      <mat-form-field class="w-100" appearance="outline">
+        <mat-label>Prix *</mat-label>
+        <input matInput formControlName="price">
+        <mat-error *ngIf="form.controls['price'].hasError('required') && (form.controls['price'].dirty || form.controls['price'].touched)">
+          * Ce champ est obligatoire
+        </mat-error>
+        
+        <mat-error *ngIf="form.controls['price'].hasError('invalidAmount') && (form.controls['price'].dirty || form.controls['price'].touched)">
+          Le prix n'a pas le bon format
+        </mat-error>
+
+        <mat-icon matSuffix class="mat-error" *ngIf="form.controls['price'].invalid && (form.controls['price'].dirty || form.controls['price'].touched)">
+          error_outline
+        </mat-icon>
+      </mat-form-field>
+    </div>
+
+    <div class="sm:basis-1/2 px-2">
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Devise *</mat-label>
+        <mat-select formControlName="currency">
+          <mat-option *ngFor="let currency of currencyList" [value]="currency.value">
+            {{currency.name}}
+          </mat-option>
+        </mat-select>
+
+        <mat-error *ngIf="form.controls['currency'].hasError('required')">
+          La devise est requise
+        </mat-error>
+
+        <mat-icon matSuffix class="mat-error" *ngIf="form.controls['currency'].invalid && (form.controls['currency'].dirty || form.controls['currency'].touched)">
+          error_outline
+        </mat-icon>
+      </mat-form-field>
+    </div>
+
+    <div class="sm:basis-1/3 px-2">
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Service possible *</mat-label>
+        <mat-select formControlName="processOption">
+          <mat-option *ngFor="let processOption of processOptionList" [value]="processOption.value">
+            {{processOption.name}}
+          </mat-option>
+        </mat-select>
+
+        <mat-error *ngIf="form.controls['processOption'].hasError('required')">
+          Le service possible est requis
+        </mat-error>
+
+        <mat-icon matSuffix class="mat-error" *ngIf="form.controls['processOption'].invalid && (form.controls['processOption'].dirty || form.controls['processOption'].touched)">
+          error_outline
+        </mat-icon>
+      </mat-form-field>
+    </div>
+
+    <div class="sm:basis-1/3 px-2">
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Unité de mesure *</mat-label>
+        <mat-select formControlName="measureUnit">
+          <mat-option *ngFor="let measureUnit of measureUnitList" [value]="measureUnit.value">
+            {{measureUnit.name}}
+          </mat-option>
+        </mat-select>
+
+        <mat-error *ngIf="form.controls['measureUnit'].hasError('required')">
+          L'unité de mesure est requise
+        </mat-error>
+
+        <mat-icon matSuffix class="mat-error" *ngIf="form.controls['measureUnit'].invalid && (form.controls['measureUnit'].dirty || form.controls['measureUnit'].touched)">
+          error_outline
+        </mat-icon>
+      </mat-form-field>
+    </div>
+
+    <div class="sm:basis-1/3 px-2">
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Valeur de mesure</mat-label>
+        <input matInput formControlName="measureValue">
+      </mat-form-field>
+    </div>
+  </div>
+</form>
